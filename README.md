@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# HUSNIX Website
 
-## Getting Started
+A Next.js App Router website for HUSNIX.
 
-First, run the development server:
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Editing Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Website navigation: `src/data/navigation.js`
+- Company details: `src/data/company.js`
+- Services: `src/data/services.js`
+- Company-owned products: `src/data/products.js`
+- Client-owned studio projects: `src/data/projects.js`
+- Insights: `src/data/insights.js`
+- Careers: `src/data/careers.js`
+- Page sections: `src/components/sections`
+- Shared layout: `src/components/layout`
+- Design tokens: `src/app/globals.css`
 
-## Learn More
+## Assets
 
-To learn more about Next.js, take a look at the following resources:
+Place final HUSNIX logo and reference images in `public/images`. No supplied Figma file or final logo asset was present in the workspace, so the current implementation uses a text wordmark and intentionally does not invent permanent external image URLs.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## UI Improvement Status
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The homepage, shared navigation, listing pages and reusable detail templates have a premium dark engineering-technology visual system. Product and studio assets are clearly labeled visual mockups rather than fabricated screenshots or real client proof. The careers section intentionally has no vacancy cards because no real openings were supplied.
 
-## Deploy on Vercel
+Before public launch:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Replace the text wordmark with the approved HUSNIX logo asset.
+- Replace illustrative product and project mockups with genuine approved assets.
+- Replace placeholder contact details and add only verified email/social links.
+- Have the privacy and terms documents reviewed professionally.
+- Configure a verified contact-form backend.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contact Form
+
+The form includes client-side validation. It does not claim successful submission because no backend is connected.
+
+Copy `.env.example` to `.env.local` and configure `CONTACT_FORM_ENDPOINT` and `CONTACT_FORM_API_KEY` when a form provider is selected. The browser posts to `src/app/api/contact/route.js`, which forwards submissions only when a backend endpoint is configured and reports integration errors without claiming success.
+
+## Legal Pages
+
+The privacy and terms pages contain clearly identified sample content and require legal review.
