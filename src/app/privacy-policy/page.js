@@ -13,11 +13,11 @@ const sections = [
   ],
   [
     "Sending an enquiry",
-    "When online submissions are enabled, the form asks for your name, email, project type and description. You can include a company, budget and timeline. The site sends these fields to the configured enquiry service so the studio can assess the request and respond. Leave out passwords, payment details and private customer records."
+    "The project enquiry form asks for your name, email, project type and description. You can include a company, budget and timeline. The site sends these fields to Netlify Forms so the studio can assess the request and respond. Leave out passwords, payment details and private customer records."
   ],
   [
     "Storage and follow-up",
-    "The website’s enquiry route forwards the submission without saving it to a local database. Hosting logs and the receiving service may retain information separately. If you need to correct a submitted brief, identify it by date and use the existing correspondence when available."
+    "Netlify Forms stores submissions for the studio to review. To correct a brief or request deletion, email hussnain.stack@gmail.com with the date of your enquiry. WhatsApp and LinkedIn handle messages under their own privacy policies."
   ],
   [
     "Following links",

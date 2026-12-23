@@ -374,3 +374,24 @@ html:has(dialog[open]) { overflow: hidden; }
   .product-spread .btn { padding: 12px 16px; }
 }
 .device-stage.almadina { background: linear-gradient(145deg, #f7efd8, #d0b47b); }
+
+.whatsapp-float {
+  position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 35;
+  width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%;
+  background: #087d50; color: white; box-shadow: 0 4px 18px #00332733;
+}
+.whatsapp-float:hover { background: #05623f; }
+.footer-contact { overflow-wrap: anywhere; }
+.footer-contact a { display: block; margin: 12px 0; }
+.footer-contact a:hover { color: var(--color-primary); }
+.enquiry aside a.direct { padding: 14px 18px; background: #eff1ff; width: 100%; border-radius: 10px; }
+.direct small { display: block; color: var(--color-text); margin-top: 4px; }
+.enquiry form .error { color: #a11e24; font-size: 15px; }
+.form-field { min-width: 0; }
+.form-field :focus-visible { outline: 2px solid var(--color-primary); }
+@media(max-width: 800px) {
+  .enquiry aside { grid-row: 1; }
+  .footer-contact { grid-column: 1 / -1; }
+  .whatsapp-float { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: 46px; height: 46px; }
+  body:has(.enquiry form:focus-within) .whatsapp-float { display: none; }
+}

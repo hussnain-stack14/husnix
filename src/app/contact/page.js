@@ -1,3 +1,4 @@
+import { company } from "@/data/company";
 import Link from "next/link";
 import ContactForm from "@/components/sections/contact/ContactForm";
 import { Intro, Chapters } from "@/components/sections/Editorial";
@@ -12,17 +13,17 @@ export default function ContactPage() {
       </Intro>
       <section className="container enquiry">
         <div>
-          {process.env.CONTACT_FORM_ENDPOINT ? <ContactForm /> : (
-            <>
-              <h2>Prepare your brief</h2>
-              <p>Online enquiries are currently unavailable. Download the blank template and fill it in on your device. Nothing is sent to the studio.</p>
-              <a className="btn" href="/project-brief.txt" download>Download brief (.txt) ↓</a>
-            </>
-          )}
+          <h2>Project enquiry</h2>
+          <p>Only the fields marked * are required.</p>
+          <ContactForm />
+          <a className="text-link" href="/project-brief.txt" download>Download a blank brief ↓</a>
         </div>
         <aside>
           <h2>Hussnain Ali</h2>
           <p>Independent developer · Pakistan</p>
+          <a className="direct" href={company.whatsapp}>WhatsApp ↗<small>{company.phone}</small></a>
+          <a className="direct" href={"mailto:" + company.email}>Email me ↗<small>{company.email}</small></a>
+          <a href={company.linkedin}>LinkedIn ↗</a>
           <a href="https://hussnainali-portfolio.vercel.app/">Personal portfolio ↗</a>
           <a href="https://github.com/hussnain-stack14/">GitHub profile ↗</a>
           <Link href="/privacy-policy">Privacy policy →</Link>

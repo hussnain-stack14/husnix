@@ -25,19 +25,12 @@ export default function ContactForm() {
     setStatus("loading");
 
     const formData = new FormData(event.currentTarget);
-    const payload = {
-      ...values,
-      website: formData.get("website") || "",
-    };
-
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/forms.html", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: new URLSearchParams(formData),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Submission failed.");
+      if (!response.ok) throw new Error("Submission failed");
       router.replace("/thank-you");
     } catch {
       setStatus("error");
@@ -45,20 +38,21 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate>
+    <form name="project-enquiry" method="post" action="/forms.html" onSubmit={submit} noValidate>
+      <input type="hidden" name="form-name" value="project-enquiry" />
       <div className="form-grid">
         <div className="form-field full" aria-hidden="true" style={{ position: "absolute", left: "-10000px" }}><label htmlFor="website">Website</label><input id="website" name="website" tabIndex={-1} autoComplete="off" /></div>
-        <div className="form-field"><label htmlFor="name">Name</label><input className="input" id="name" name="name" value={values.name} onChange={update} required aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "name-error" : undefined} />{errors.name && <span id="name-error" className="error" role="alert">{errors.name}</span>}</div>
-        <div className="form-field"><label htmlFor="email">Email</label><input className="input" id="email" name="email" type="email" value={values.email} onChange={update} required aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} />{errors.email && <span id="email-error" className="error" role="alert">{errors.email}</span>}</div>
+        <div className="form-field"><label htmlFor="name">Name *</label><input className="input" id="name" name="name" value={values.name} onChange={update} required aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "name-error" : undefined} />{errors.name && <span id="name-error" className="error" role="alert">{errors.name}</span>}</div>
+        <div className="form-field"><label htmlFor="email">Email *</label><input className="input" id="email" name="email" type="email" value={values.email} onChange={update} required aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} />{errors.email && <span id="email-error" className="error" role="alert">{errors.email}</span>}</div>
         <div className="form-field"><label htmlFor="company">Company</label><input className="input" id="company" name="company" value={values.company} onChange={update} /></div>
-        <div className="form-field"><label htmlFor="projectType">Project type</label><select className="select" id="projectType" name="projectType" value={values.projectType} onChange={update} required aria-invalid={Boolean(errors.projectType)} aria-describedby={errors.projectType ? "project-type-error" : undefined}><option value="">Select one</option><option>Custom Software</option><option>Web Application</option><option>SaaS Development</option><option>AI & Automation</option><option>Cloud & DevOps</option><option>API Integration</option></select>{errors.projectType && <span id="project-type-error" className="error" role="alert">{errors.projectType}</span>}</div>
-        <div className="form-field"><label htmlFor="budget">Budget</label><select className="select" id="budget" name="budget" value={values.budget} onChange={update}><option value="">Select a range</option><option>$5k–$15k</option><option>$15k–$50k</option><option>$50k+</option><option>Not sure yet</option></select></div>
+        <div className="form-field"><label htmlFor="projectType">Project type *</label><select className="select" id="projectType" name="projectType" value={values.projectType} onChange={update} required aria-invalid={Boolean(errors.projectType)} aria-describedby={errors.projectType ? "project-type-error" : undefined}><option value="">Select one</option><option>Custom Software</option><option>Web Application</option><option>SaaS Development</option><option>AI & Automation</option><option>Cloud & DevOps</option><option>API Integration</option></select>{errors.projectType && <span id="project-type-error" className="error" role="alert">{errors.projectType}</span>}</div>
+        <div className="form-field"><label htmlFor="budget">Budget (USD)</label><select className="select" id="budget" name="budget" value={values.budget} onChange={update}><option value="">Select a range</option><option>Under $5k</option><option>$5k–$15k</option><option>$15k–$50k</option><option>$50k+</option><option>Not sure yet</option></select></div>
         <div className="form-field"><label htmlFor="timeline">Timeline</label><select className="select" id="timeline" name="timeline" value={values.timeline} onChange={update}><option value="">Select a timeline</option><option>1–2 months</option><option>3–6 months</option><option>6+ months</option><option>Flexible</option></select></div>
-        <div className="form-field full"><label htmlFor="description">Project description</label><textarea className="textarea" id="description" name="description" value={values.description} onChange={update} required aria-invalid={Boolean(errors.description)} aria-describedby={errors.description ? "description-error" : undefined} />{errors.description && <span id="description-error" className="error" role="alert">{errors.description}</span>}</div>
+        <div className="form-field full"><label htmlFor="description">Project description * (at least 20 characters)</label><textarea className="textarea" id="description" name="description" value={values.description} onChange={update} required aria-invalid={Boolean(errors.description)} aria-describedby={errors.description ? "description-error" : undefined} />{errors.description && <span id="description-error" className="error" role="alert">{errors.description}</span>}</div>
         <div className="form-field full">
           <button className="btn" type="submit" disabled={status === "loading"}>{status === "loading" ? "Submitting…" : "Send enquiry"}</button>
           <div aria-live="polite">
-            {status === "error" && <p role="alert" className="error">We could not send your enquiry. Please try again later.</p>}
+            {status === "error" && <p role="alert" className="error">We could not send your enquiry. Please retry or contact Hussnain by email or WhatsApp.</p>}
             
           </div>
           <p className="muted" style={{ fontSize: 13 }}>Please leave passwords and confidential information out of your enquiry.</p>
