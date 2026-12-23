@@ -33,6 +33,9 @@ export default async function ProductDetail({ params }) {
                 {product.live ? "Visit " + product.name : "View on GitHub"} ↗
               </a>
               <a className="btn secondary" href="#use-cases">See use cases ↓</a>
+              {product.live && product.repo && (
+                <a className="btn secondary" href={product.repo}>View on GitHub ↗</a>
+              )}
             </div>
           </div>
           <ProductPreview product={product} variant="detail" />

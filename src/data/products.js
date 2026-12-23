@@ -40,6 +40,7 @@ export const products = [
   {
     name: "Almadina Tarpal House",
     slug: "almadina-tarpal-house",
+    live: "https://almadina-tarpal.netlify.app/",
     repo: "https://github.com/hussnain-stack14/Almadina-tarpal-house-",
     category: "Retail & wholesale",
     screens: "almadina",
