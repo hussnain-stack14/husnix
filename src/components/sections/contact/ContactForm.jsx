@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -48,14 +50,16 @@ export default function ContactForm() {
         <div className="form-field"><label htmlFor="projectType">Project type *</label><select className="select" id="projectType" name="projectType" value={values.projectType} onChange={update} required aria-invalid={Boolean(errors.projectType)} aria-describedby={errors.projectType ? "project-type-error" : undefined}><option value="">Select one</option><option>Custom Software</option><option>Web Application</option><option>SaaS Development</option><option>AI & Automation</option><option>Cloud & DevOps</option><option>API Integration</option></select>{errors.projectType && <span id="project-type-error" className="error" role="alert">{errors.projectType}</span>}</div>
         <div className="form-field"><label htmlFor="budget">Budget (USD)</label><select className="select" id="budget" name="budget" value={values.budget} onChange={update}><option value="">Select a range</option><option>Under $5k</option><option>$5k–$15k</option><option>$15k–$50k</option><option>$50k+</option><option>Not sure yet</option></select></div>
         <div className="form-field"><label htmlFor="timeline">Timeline</label><select className="select" id="timeline" name="timeline" value={values.timeline} onChange={update}><option value="">Select a timeline</option><option>1–2 months</option><option>3–6 months</option><option>6+ months</option><option>Flexible</option></select></div>
-        <div className="form-field full"><label htmlFor="description">Project description * (at least 20 characters)</label><textarea className="textarea" id="description" name="description" value={values.description} onChange={update} required aria-invalid={Boolean(errors.description)} aria-describedby={errors.description ? "description-error" : undefined} />{errors.description && <span id="description-error" className="error" role="alert">{errors.description}</span>}</div>
+        <div className="form-field full"><label htmlFor="description">Project description *</label><textarea placeholder="Describe your project in at least 20 characters" className="textarea" id="description" name="description" value={values.description} onChange={update} required aria-invalid={Boolean(errors.description)} aria-describedby={errors.description ? "description-error" : undefined} />{errors.description && <span id="description-error" className="error" role="alert">{errors.description}</span>}</div>
         <div className="form-field full">
-          <button className="btn" type="submit" disabled={status === "loading"}>{status === "loading" ? "Submitting…" : "Send enquiry"}</button>
-          <div aria-live="polite">
-            {status === "error" && <p role="alert" className="error">We could not send your enquiry. Please retry or contact Hussnain by email or WhatsApp.</p>}
-            
+          <div className="send-row">
+            <button className="btn" type="submit" disabled={status === "loading"}>
+              {status === "loading" ? "Sending…" : "Send enquiry"} <ArrowUpRight size={17}/>
+            </button>
+            <Link href="/privacy-policy">Privacy policy</Link>
           </div>
-          <p className="muted" style={{ fontSize: 13 }}>Please leave passwords and confidential information out of your enquiry.</p>
+          {status === "error" && <p role="alert" className="error">Please retry or contact Hussnain by email or WhatsApp.</p>}
+          <small>Leave out passwords and confidential information.</small>
         </div>
       </div>
     </form>

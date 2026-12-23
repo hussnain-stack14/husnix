@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowDown, ArrowUpRight } from "lucide-react";
+import { Pause, Play, ArrowLeft, ArrowRight, ArrowDown, ArrowUpRight } from "lucide-react";
 
 const forms = ["Orbit", "Helix", "Ripple"];
 
@@ -23,60 +23,74 @@ function project({ t, c, s }, index, x, y) {
   return 'matrix(' + matrix.map(n => n.toFixed(5)).join(' ') + ')';
 }
 
-function Sculpture({ index, hero }) {
+function Sculpture({ index, hero, paused }) {
   const group = useRef(null);
 
   useEffect(() => {
     const section = hero.current;
     const shape = group.current;
     const nodes = Array.from(shape.children);
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let x = 0, y = 0, targetX = 0, targetY = 0, frame = 0, last = 0;
+    const svg = shape.ownerSVGElement;
+    if (paused) return;
+
+    let visible = false, frame = 0, last = 0, elapsed = 0;
+    let x = 0, y = 0, targetX = 0, targetY = 0, followUntil = 0;
 
     function draw(time) {
-      const blend = 1 - Math.exp(-Math.min(32, time - last) / 105);
+      frame = requestAnimationFrame(draw);
+      // Limit idle redraws of the 240 SVG ribs to roughly 30 fps.
+      const tracking = time < followUntil;
+      if (!tracking && time - last < 32) return;
+      const dt = Math.min(time - last, 64);
       last = time;
+      elapsed += dt / 1000;
+      if (!tracking) {
+        targetX = .52 * Math.sin(elapsed * .74);
+        targetY = .46 * Math.sin(elapsed * 1.08);
+      }
+      const blend = 1 - Math.exp(-dt / (tracking ? 95 : 360));
       x += (targetX - x) * blend;
       y += (targetY - y) * blend;
-      const settled = Math.hypot(targetX - x, targetY - y) < .001;
-      if (settled) {
-        x = targetX;
-        y = targetY;
-      }
       shape.setAttribute("transform", "rotate(" + (-24 + 19*x) + ")");
       nodes.forEach((node, i) => node.setAttribute("transform", project(ribs[i], index, x, y)));
-      frame = settled ? 0 : requestAnimationFrame(draw);
     }
 
-    function reset() {
-      targetX = targetY = 0;
-      if (motion.matches) x = y = 0;
-      if (!frame) frame = requestAnimationFrame(draw);
+    function sync() {
+      cancelAnimationFrame(frame);
+      if (visible && !document.hidden) {
+        last = performance.now();
+        frame = requestAnimationFrame(draw);
+      }
     }
 
     function follow(event) {
-      if (motion.matches || event.pointerType === "touch") return;
-      const rect = section.getBoundingClientRect();
-      targetX = 2 * (event.clientX - rect.left) / rect.width - 1;
-      targetY = 2 * (event.clientY - rect.top) / rect.height - 1;
-      if (!frame) frame = requestAnimationFrame(draw);
+      const touch = event.pointerType === "touch";
+      if (!event.isPrimary || (touch && !svg.contains(event.target))) return;
+      const rect = (touch ? svg : section).getBoundingClientRect();
+      const clamp = value => Math.max(-1, Math.min(1, value));
+      targetX = clamp(2 * (event.clientX - rect.left) / rect.width - 1);
+      targetY = clamp(2 * (event.clientY - rect.top) / rect.height - 1);
+      followUntil = performance.now() + (touch ? 650 : 1400);
     }
 
-    section.addEventListener("pointermove", follow);
-    section.addEventListener("pointerleave", reset);
-    window.addEventListener("blur", reset);
-    motion.addEventListener("change", reset);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(svg);
+    document.addEventListener("visibilitychange", sync);
+    section.addEventListener("pointerdown", follow, { passive: true });
+    section.addEventListener("pointermove", follow, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      section.removeEventListener("pointerdown", follow);
       section.removeEventListener("pointermove", follow);
-      section.removeEventListener("pointerleave", reset);
-      window.removeEventListener("blur", reset);
-      motion.removeEventListener("change", reset);
     };
-  }, [hero, index]);
-
+  }, [hero, index, paused]);
   return (
-    <svg viewBox="-310 -270 620 540" aria-hidden="true">
+    <svg style={{ touchAction: "pan-y pinch-zoom" }} viewBox="-310 -270 620 540" aria-hidden="true">
       <g ref={group} transform="rotate(-24)" stroke="currentColor" strokeWidth="1.6" fill="var(--color-background)">
         {ribs.map((rib, i) => (
           <ellipse key={i} rx="108" ry="64" vectorEffect="non-scaling-stroke" transform={project(rib, index, 0, 0)} />
@@ -88,6 +102,14 @@ function Sculpture({ index, hero }) {
 export default function HeroSection() {
   const hero = useRef(null);
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(true);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setPaused(preference.matches);
+    preference.addEventListener("change", sync);
+    sync();
+    return () => preference.removeEventListener("change", sync);
+  }, []);
   return (
     <section ref={hero} className="container introduction">
       <div>
@@ -100,15 +122,16 @@ export default function HeroSection() {
         </div>
       </div>
       <figure className="study">
-        <Sculpture hero={hero} key={index} index={index} />
+        <Sculpture paused={paused} hero={hero} key={index} index={index} />
         <figcaption>
           <button aria-label="Previous artwork" onClick={()=>setIndex((index+2)%3)}><ArrowLeft size={16}/></button>
           <span aria-live="polite">Fig. 0{index+1} / {forms[index]}</span>
           <button aria-label="Next artwork" onClick={()=>setIndex((index+1)%3)}><ArrowRight size={16}/></button>
+          <button aria-label={paused ? "Play animation" : "Pause animation"} onClick={() => setPaused(!paused)}>
+            {paused ? <Play size={16}/> : <Pause size={16}/>}
+          </button>
         </figcaption>
       </figure>
     </section>
   );
 }
-
-

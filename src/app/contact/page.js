@@ -1,39 +1,48 @@
+import { ArrowUpRight, Download, Mail, MessageCircle, Plus } from "lucide-react";
 import { company } from "@/data/company";
-import Link from "next/link";
 import ContactForm from "@/components/sections/contact/ContactForm";
-import { Intro, Chapters } from "@/components/sections/Editorial";
 
-export const metadata = { title: "Contact", description: "Prepare a project brief for Hussnain Ali with your main workflow, constraints and launch goals." };
+export const metadata = { title: "Contact", description: "Discuss your project with Hussnain Ali by email, WhatsApp or the Husnix enquiry form." };
+
+const channels = [
+  [Mail, "Email", company.email, "mailto:" + company.email],
+  [MessageCircle, "WhatsApp", company.phone, company.whatsapp],
+];
 
 export default function ContactPage() {
   return (
-    <>
-      <Intro label="Contact Husnix" title="Start a project">
-        Tell me who will use the software and what they need to finish. A short description of the current process is enough to start.
-      </Intro>
-      <section className="container enquiry">
-        <div>
-          <h2>Project enquiry</h2>
-          <p>Only the fields marked * are required.</p>
-          <ContactForm />
-          <a className="text-link" href="/project-brief.txt" download>Download a blank brief ↓</a>
+    <section className="container enquiry">
+      <div className="contact-intro">
+        <p className="folio-label"><i />Contact Husnix</p>
+        <h1>Start a <em>project.</em></h1>
+        <p>Tell me who you’re building for and what they need to do. A few sentences are enough to start.</p>
+        <div className="channels">
+          {channels.map(([Icon, label, value, href]) => (
+            <a key={label} href={href}>
+              <Icon size={21} aria-hidden="true" />
+              <span><small>{label}</small>{value}</span>
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          ))}
         </div>
-        <aside>
-          <h2>Hussnain Ali</h2>
-          <p>Independent developer · Pakistan</p>
-          <a className="direct" href={company.whatsapp}>WhatsApp ↗<small>{company.phone}</small></a>
-          <a className="direct" href={"mailto:" + company.email}>Email me ↗<small>{company.email}</small></a>
+        <p className="contact-owner">Hussnain Ali · Independent developer in Pakistan</p>
+        <div className="profiles">
           <a href={company.linkedin}>LinkedIn ↗</a>
-          <a href="https://hussnainali-portfolio.vercel.app/">Personal portfolio ↗</a>
-          <a href="https://github.com/hussnain-stack14/">GitHub profile ↗</a>
-          <Link href="/privacy-policy">Privacy policy →</Link>
-        </aside>
-      </section>
-      <Chapters label="Brief guide" title="A useful first message" items={[
-        ["Describe the bottleneck", "For example, “Our sales and warehouse teams update separate spreadsheets. When a customer returns part of an order, stock counts disagree.”"],
-        ["Define a successful result", "Try a concrete check, such as “After a return, both teams should see the same quantity and be able to trace the change to an order.”"],
-        ["Name the constraints", "Include an existing platform, a fixed launch date or a budget range if you have one. Use sample records and leave confidential details out."]
-      ]}/>
-    </>
+          <a href="https://hussnainali-portfolio.vercel.app/">Portfolio ↗</a>
+          <a href="https://github.com/hussnain-stack14/">GitHub ↗</a>
+        </div>
+      </div>
+      <div className="contact-panel">
+        <h2>Project enquiry</h2>
+        <p>Fields marked * are required.</p>
+        <ContactForm />
+      </div>
+      <details className="brief-help">
+        <summary>What should I include in my brief? <Plus size={20}/></summary>
+        <p>Describe one task that’s difficult today, the result you want and any constraints such as deadlines or tools you already use.</p>
+        <p>For example, “Sales and warehouse staff update separate spreadsheets. We need both teams to see the same stock count after a return.”</p>
+        <a href="/project-brief.txt" download><Download size={16}/> Download a blank brief</a>
+      </details>
+    </section>
   );
 }
