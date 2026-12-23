@@ -4,11 +4,11 @@ import Footer from "@/components/layout/Footer";
 
 export const metadata = {
   metadataBase: new URL("https://husnix.com"),
-  title: { default: "HUSNIX — Engineering the Future", template: "%s | HUSNIX" },
+  title: { default: "HUSNIX — Independent Software Studio", template: "%s | HUSNIX" },
   description: "HUSNIX builds software products and custom technology solutions.",
   openGraph: {
-    title: "HUSNIX — Engineering the Future",
-    description: "We build software. We create possibilities.",
+    title: "HUSNIX — Independent Software Studio",
+    description: "Web applications and business software by Hussnain Ali.",
     type: "website",
   },
 };
@@ -24,3 +24,4 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+

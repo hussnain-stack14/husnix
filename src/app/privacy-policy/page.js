@@ -1,7 +1,36 @@
-import Container from "@/components/layout/Container";
+import { Intro, Chapters, ReadNext } from "@/components/sections/Editorial";
 
-export const metadata = { title: "Privacy Policy", description: "HUSNIX privacy policy information." };
+export const metadata = { title: "Privacy Policy", description: "This page describes how the Husnix website handles a visit, a project brief and an enquiry. Individual products and external sites have their own data practices." };
 
-export default function PrivacyPolicyPage() {
-  return <section className="section"><Container><p className="eyebrow">Legal · Professional Review Required</p><h1 className="section-title">Privacy Policy</h1><p className="section-copy">This editable document describes the categories of data and choices that must be confirmed before public launch. It is not legal advice or a completed company policy.</p><h2>Information Collected</h2><p className="section-copy">Confirm which information is collected through the contact form, analytics, cookies and hosting providers. Limit collection to information that supports the stated purpose.</p><h2>Use, Storage and Retention</h2><p className="section-copy">Define the lawful purpose, storage location, retention period, access controls and deletion process for inquiry and website data.</p><h2>Third Parties and User Rights</h2><p className="section-copy">Document any form provider, analytics service or infrastructure provider. Confirm applicable rights for access, correction, deletion and objection.</p><h2>Contact</h2><p className="section-copy">Add only verified company contact and privacy-request details. Obtain professional review before publication.</p></Container></section>;
+const sections = [
+  [
+    "Viewing pages",
+    "Your browser requests pages and images from the site host. The host receives connection details such as your IP address and the requested address. The interactive artwork uses pointer coordinates in your browser to draw each frame. Its animation code does not transmit those coordinates."
+  ],
+  [
+    "Preparing a brief",
+    "Downloading the blank project brief requests a text file. Changes you make to the downloaded copy stay in the file you edit. The website does not upload your completed document."
+  ],
+  [
+    "Sending an enquiry",
+    "When online submissions are enabled, the form asks for your name, email, project type and description. You can include a company, budget and timeline. The site sends these fields to the configured enquiry service so the studio can assess the request and respond. Leave out passwords, payment details and private customer records."
+  ],
+  [
+    "Storage and follow-up",
+    "The website’s enquiry route forwards the submission without saving it to a local database. Hosting logs and the receiving service may retain information separately. If you need to correct a submitted brief, identify it by date and use the existing correspondence when available."
+  ],
+  [
+    "Following links",
+    "Opening a repository, demo or personal portfolio sends a request to that destination. Check its privacy information before sharing details or creating an account."
+  ]
+];
+
+export default function Page() {
+  return (
+    <>
+      <Intro label="Website information" title="Privacy policy">This page describes how the Husnix website handles a visit, a project brief and an enquiry. Individual products and external sites have their own data practices.</Intro>
+      <Chapters label="Data flow" title="What leaves your browser" items={sections} />
+      <ReadNext label="Explore" href="/contact" title="Review the project enquiry options" />
+    </>
+  );
 }

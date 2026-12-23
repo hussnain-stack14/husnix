@@ -1,15 +1,28 @@
-import Link from "next/link";
-import Container from "@/components/layout/Container";
-import SectionHeading from "@/components/ui/SectionHeading";
-import { careers } from "@/data/careers";
+import { Intro, Chapters, ReadNext } from "@/components/sections/Editorial";
 
-export const metadata = { title: "Careers", description: "Build meaningful software and grow with HUSNIX." };
+export const metadata = { title: "Careers", description: "Husnix is an independent studio run by Hussnain Ali in Pakistan. There are no open roles or internships, and the studio is not collecting applications." };
 
-export default function CareersPage() {
+const sections = [
+  [
+    "Interface design",
+    "A scorer might be holding a phone in one hand while watching a match. A useful design review asks whether they can record a delivery quickly and recover from a mistaken tap."
+  ],
+  [
+    "Engineering",
+    "A live feed can stop without warning. Part of the work is deciding what the interface can still tell a user when the most recent reading is several minutes old."
+  ],
+  [
+    "Quality assurance",
+    "A test should describe the result someone cares about. For a business application, that might mean checking that a returned item appears in stock exactly once."
+  ]
+];
+
+export default function Page() {
   return (
     <>
-      <section className="page-hero"><Container><p className="eyebrow">Careers at HUSNIX</p><h1>Build the future with us.</h1><p className="section-copy">Join a team that values clarity, ownership and continuous improvement.</p></Container></section>
-      <section className="section"><Container><SectionHeading eyebrow="Open Positions" title="No open positions right now." /><p className="section-copy">We are not advertising vacancies. Qualified candidates may share their interest and approved application details through the contact page.</p><div className="btn-row"><Link className="btn" href="/contact">Share Your Interest</Link></div></Container></section>
+      <Intro label="Working at Husnix" title="No current openings">Husnix is an independent studio run by Hussnain Ali in Pakistan. There are no open roles or internships, and the studio is not collecting applications.</Intro>
+      <Chapters label="Studio practice" title="What the work involves" items={sections} />
+      <ReadNext label="Explore" href="/studio-work" title="Explore the projects behind the studio" />
     </>
   );
 }

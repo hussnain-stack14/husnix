@@ -1,29 +1,33 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import Container from "@/components/layout/Container";
-import SectionHeading from "@/components/ui/SectionHeading";
+import ProductPreview from "@/components/sections/products/ProductPreview";
 import { products } from "@/data/products";
-import { projects } from "@/data/projects";
 
-export default function ShowcaseSection({ type = "products" }) {
-  const isProducts = type === "products";
-  const items = isProducts ? products : projects;
+export default function ShowcaseSection({ archive = false }) {
   return (
-    <section className="section">
-      <Container>
-        <SectionHeading eyebrow={isProducts ? "HUSNIX Products" : "HUSNIX Studio"} title={isProducts ? "Company-owned products." : "Built for external clients."} copy={isProducts ? "Our own SaaS applications and digital platforms." : "Custom applications and business systems developed for client organizations."} />
-        <div className="grid-3" style={{ marginTop: 42 }}>
-          {items.map((item) => (
-            <Link href={`/${isProducts ? "products" : "studio-work"}/${item.slug}`} className="card" key={item.slug}>
-              <div className="mock-panel" style={{ minHeight: 180, marginBottom: 20 }}>
-                <div className="mock-screen"><div className="window-heading"><b /><span /></div><div className="mock-lines"><i /><i /><i /></div></div>
-              </div>
-              <span className="tag">{isProducts ? item.status : item.projectType}</span>
-              <h3>{item.name}</h3><p>{item.summary}</p><ArrowUpRight size={18} color="var(--color-accent)" />
-            </Link>
-          ))}
-        </div>
-      </Container>
+    <section className="container folio" id="work">
+      <div className="folio-heading">
+        <h2>Selected work<em>.</em></h2>
+        <Link href={archive ? "https://github.com/hussnain-stack14/" : "/studio-work"}>
+          {archive ? "GitHub profile" : "View all work"} <ArrowUpRight size={18}/>
+        </Link>
+      </div>
+      <div className="grid-2">
+        {products.map(product => (
+          <article key={product.slug}>
+            <ProductPreview product={product}/>
+            <div className="study-links">
+              <Link href={"/products/" + product.slug}>
+                <h3>{product.name} <ArrowUpRight size={20}/></h3>
+                <p>{product.category}</p>
+              </Link>
+              <a className="btn secondary" href={product.live || product.repo} aria-label={"Open " + product.name}>
+                {product.live ? "Live demo" : "GitHub"} ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }

@@ -1,6 +1,13 @@
-import Container from "@/components/layout/Container";
-import Button from "@/components/ui/Button";
+import { Intro, ReadNext } from "@/components/sections/Editorial";
 
 export default function NotFound() {
-  return <section className="hero"><Container className="hero-inner"><p className="eyebrow">404</p><h1>Page not found.</h1><p>The page you requested does not exist or may have moved.</p><div className="btn-row"><Button href="/">Return Home</Button></div></Container></section>;
+  return (
+    <>
+      <Intro label="404" title="Page unavailable">
+        This address may be out of date. The studio index lists current projects, live demos and public repositories.
+      </Intro>
+      <ReadNext label="Studio work" href="/studio-work" title="Find a project" />
+      <ReadNext label="Home" href="/" title="Return to Husnix" />
+    </>
+  );
 }

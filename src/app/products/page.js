@@ -1,16 +1,36 @@
 import Link from "next/link";
-import Container from "@/components/layout/Container";
-import SectionHeading from "@/components/ui/SectionHeading";
+import { Intro } from "@/components/sections/Editorial";
 import FinalCTASection from "@/components/sections/home/FinalCTASection";
+import ProductPreview from "@/components/sections/products/ProductPreview";
 import { products } from "@/data/products";
 
-export const metadata = { title: "Products", description: "HUSNIX-owned SaaS applications and digital products." };
+export const metadata = {
+  title: "Products",
+  description: "Try Crease, Smart Safar and Prompix Gallery. Explore their interfaces and read practical use cases.",
+};
 
 export default function ProductsPage() {
   return (
     <>
-      <section className="page-hero"><Container><p className="eyebrow">HUSNIX Products</p><h1>Software we own and operate.</h1><p className="section-copy">Original SaaS applications and digital platforms developed by HUSNIX. Product statuses clearly distinguish active development and planning concepts.</p></Container></section>
-      <section className="section"><Container><SectionHeading eyebrow="Product Portfolio" title="Ideas becoming useful products." /><div className="grid-3" style={{ marginTop: 42 }}>{products.map((product) => <Link className="card" href={`/products/${product.slug}`} key={product.slug}><span className="tag">{product.status}</span><h3>{product.name}</h3><p>{product.summary}</p><p className="eyebrow">View Product →</p></Link>)}</div></Container></section>
+      <Intro label="Husnix products" title="Products and prototypes">
+        Score a match offline, find a bus in Faisalabad request a custom tarpaulin or explore image prompts. Open a screenshot for a closer look, or try the live app.
+      </Intro>
+      <div className="container">
+        {products.map((product, index) => (
+          <article key={product.slug} className="product-spread">
+            <ProductPreview product={product} variant="detail" />
+            <div>
+              <p className="folio-label">0{index + 1} / {product.category}</p>
+              <h2>{product.name}</h2>
+              <p className="section-copy">{product.summary}</p>
+              <div className="btn-row">
+                <a className="btn" href={product.live || product.repo}>{product.live ? "Live demo" : "GitHub"} ↗</a>
+                <Link className="btn secondary" href={"/products/" + product.slug} aria-label={product.name + " use cases"}>Use cases →</Link>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
       <FinalCTASection />
     </>
   );

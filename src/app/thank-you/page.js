@@ -1,8 +1,14 @@
-import Container from "@/components/layout/Container";
-import Button from "@/components/ui/Button";
+import { Intro, ReadNext } from "@/components/sections/Editorial";
 
-export const metadata = { title: "Thank You", description: "Thank you for contacting HUSNIX." };
+export const metadata = { title: "Thank you", robots: { index: false } };
 
 export default function ThankYouPage() {
-  return <section className="hero"><Container className="hero-inner"><p className="eyebrow">Message received</p><h1>Thank you.</h1><p>The HUSNIX team is ready to review your inquiry.</p><div className="btn-row"><Button href="/">Return Home</Button></div></Container></section>;
+  return (
+    <>
+      <Intro label="Project enquiry" title="Thank you">
+        Your enquiry was submitted. The studio can now review the workflow, scope and constraints you described. Keep a sample of your current process handy for a follow-up, with any private details removed.
+      </Intro>
+      <ReadNext label="While you wait" href="/studio-work" title="Explore recent projects" />
+    </>
+  );
 }

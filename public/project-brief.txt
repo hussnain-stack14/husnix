@@ -1,0 +1,20 @@
+HUSNIX / Project brief
+
+Name and preferred contact
+Organisation (optional)
+
+Who will use the software?
+What are they trying to do?
+How do they do it today, and where does it go wrong?
+
+Walk through one example using fictional data.
+What result would prove the first version works?
+Which features could wait?
+
+Existing tools, integrations and devices
+Target date and reason for it
+Budget range (optional)
+Questions for the studio
+
+Keep passwords, personal customer information and confidential records out of this document.
+This is a local template. Saving it does not submit an enquiry.

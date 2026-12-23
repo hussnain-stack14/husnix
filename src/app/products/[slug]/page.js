@@ -1,23 +1,51 @@
 import { notFound } from "next/navigation";
-import DetailTemplate from "@/components/sections/DetailTemplate";
-import Container from "@/components/layout/Container";
+import Link from "next/link";
+import ProductPreview from "@/components/sections/products/ProductPreview";
+import { Chapters, ReadNext } from "@/components/sections/Editorial";
 import { products } from "@/data/products";
 
-export function generateStaticParams() { return products.map((product) => ({ slug: product.slug })); }
-export async function generateMetadata({ params }) {
+export function generateStaticParams() { return products.map(({ slug }) => ({ slug })); }
+
+async function getProduct(params) {
   const { slug } = await params;
-  const product = products.find((item) => item.slug === slug);
-  return product ? { title: product.name, description: product.summary } : {};
+  return products.find(item => item.slug === slug) || notFound();
 }
+
+export async function generateMetadata({ params }) {
+  const product = await getProduct(params);
+  return { title: product.name, description: product.summary };
+}
+
 export default async function ProductDetail({ params }) {
-  const { slug } = await params;
-  const product = products.find((item) => item.slug === slug);
-  if (!product) notFound();
+  const product = await getProduct(params);
+  const next = products[(products.indexOf(product) + 1) % products.length];
   return (
     <>
-      <DetailTemplate eyebrow="HUSNIX-Owned Product" title={product.name} summary={product.summary} items={[`Category: ${product.category}`, `Status: ${product.status}`, `Audience: ${product.audience}`]} backHref="/products" backLabel="← All Products" />
-      <section className="section"><Container className="mock-grid"><div><p className="eyebrow">Product Problem</p><h2 className="section-title" style={{ fontSize: 42 }}>{product.problem}</h2><p className="section-copy">Designed to become a focused, understandable and dependable product for its intended audience.</p></div><div className="mock-panel"><div className="mock-screen"><div className="window-heading"><b /><span /></div><div className="mock-lines"><i /><i /><i /></div></div></div></Container></section>
-      <section className="section"><Container><p className="eyebrow">Main Features</p><div className="grid-3" style={{ marginTop: 24 }}>{product.features.map((feature) => <article className="card" key={feature}><h3>{feature}</h3><p>A planned capability for the HUSNIX-owned product concept.</p></article>)}</div></Container></section>
+      <section className="container product-intro">
+        <Link href="/products" className="eyebrow product-back-link">← All products</Link>
+        <div className="product-detail-grid">
+          <div className="product-detail-copy">
+            <p className="eyebrow">{product.category}</p>
+            <h1>{product.name}</h1>
+            <p className="section-copy">{product.summary}</p>
+            <div className="btn-row">
+              <a className="btn" href={product.live || product.repo}>
+                {product.live ? "Visit " + product.name : "View on GitHub"} ↗
+              </a>
+              <a className="btn secondary" href="#use-cases">See use cases ↓</a>
+            </div>
+          </div>
+          <ProductPreview product={product} variant="detail" />
+        </div>
+      </section>
+      <div id="use-cases">
+        <Chapters label="Use cases" title={product.question} items={product.cases}>
+          <p>{product.approach}</p>
+          <ul className="filters">{product.features.map(feature => <li className="tag" key={feature}>{feature}</li>)}</ul>
+          <Link className="text-link" href={"/services/" + product.service}>{product.related} →</Link>
+        </Chapters>
+      </div>
+      <ReadNext label="Next product" href={"/products/" + next.slug} title={next.name} />
     </>
   );
 }

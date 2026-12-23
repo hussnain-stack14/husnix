@@ -1,8 +1,9 @@
 export const company = {
   name: "HUSNIX",
   tagline: "Engineering the Future.",
-  statement: "We build software. We create possibilities.",
+  statement: "An independent software studio led by Hussnain Ali in Pakistan.",
   email: null,
   phone: null,
   location: "Pakistan",
 };
+

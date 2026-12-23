@@ -1,17 +1,28 @@
+import WorkGallery from "@/components/sections/WorkGallery";
+import { concepts } from "@/data/work";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import Container from "@/components/layout/Container";
-import SectionHeading from "@/components/ui/SectionHeading";
+import { Intro } from "@/components/sections/Editorial";
 import FinalCTASection from "@/components/sections/home/FinalCTASection";
 import { services } from "@/data/services";
 
-export const metadata = { title: "Services", description: "Custom software, web applications, SaaS, AI, cloud and API engineering services." };
+export const metadata = { title: "Services", description: "Compare six software engineering services through example projects and acceptance tests." };
 
 export default function ServicesPage() {
   return (
     <>
-      <section className="page-hero"><Container><p className="eyebrow">HUSNIX Services</p><h1>Technology expertise for ambitious ideas.</h1><p className="section-copy">We combine product thinking, careful engineering and dependable delivery across custom software, SaaS, AI and cloud platforms.</p></Container></section>
-      <section className="section"><Container><SectionHeading eyebrow="Capabilities" title="Built around your needs." /><div className="grid-3" style={{ marginTop: 42 }}>{services.map((service) => <Link className="card" href={`/services/${service.slug}`} key={service.slug}><ArrowUpRight size={22} color="var(--color-accent)" /><h3>{service.name}</h3><p>{service.summary}</p></Link>)}</div></Container></section>
+      <Intro label="Services" title="Software for daily operations">
+        Start with the task that costs your team time or frustrates a customer. Each service below walks through a project decision and a concrete test for success.
+      </Intro>
+      <section className="container folio">
+        <h2>Engineering services<em>.</em></h2>
+        {services.map(service => (
+          <Link className="directory" href={"/services/" + service.slug} key={service.slug}>
+            <strong>{service.name}</strong><span>{service.summary}</span><ArrowUpRight/>
+          </Link>
+        ))}
+      </section>
+      <WorkGallery title="Interface examples" items={concepts} />
       <FinalCTASection />
     </>
   );
