@@ -374,6 +374,10 @@ html:has(dialog[open]) { overflow: hidden; }
   width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%;
   background: #087d50; color: white; box-shadow: 0 4px 18px #00332733;
 }
+/* Netlify injects this 64px frame after the page loads. */
+html:has(#nl-badge-frame) .whatsapp-float {
+  bottom: calc(96px + env(safe-area-inset-bottom));
+}
 .whatsapp-float:hover { background: #05623f; }
 .enquiry form .error { color: #a11e24; font-size: 15px; }
 .form-field { min-width: 0; }
