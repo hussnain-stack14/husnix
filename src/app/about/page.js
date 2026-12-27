@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import ProductPreview from "@/components/sections/products/ProductPreview";
 import { products } from "@/data/products";
 import { pageMetadata } from "@/data/metadata";
@@ -12,20 +13,21 @@ export default function AboutPage() {
     <>
       <section className="container archive founder">
         <div>
-        <p className="eyebrow">About Husnix</p>
-        <h1>Hussnain Ali<em>.</em></h1>
-        <p className="section-copy">I’m a developer based in Pakistan. Husnix is my independent studio for web products and custom business software. You work directly with me from the first sketch through development, testing and handover.</p>
-          <Link className="text-link" href="/products/crease">See how I built Crease →</Link>
+          <p className="eyebrow">About Husnix</p>
+          <h1>Hussnain Ali<em aria-hidden="true">.</em></h1>
+          <p className="section-copy">I’m a developer based in Pakistan. Husnix is my independent studio for web products and custom business software. You work directly with me from the first sketch through development, testing and handover.</p>
+          <ul className="filters" aria-label="Capabilities">{["Next.js interfaces", "Node.js APIs", "Playwright testing"].map(skill => <li className="tag" key={skill}>{skill}</li>)}</ul>
+          <div className="btn-row"><Link className="btn" href="/products/crease">See how I built Crease <ArrowRight size={18}/></Link></div>
         </div>
         <figure><ProductPreview product={products.find(p => p.slug === "crease")}/><figcaption>Crease · My offline cricket scoring interface</figcaption></figure>
       </section>
       <section className="container folio">
-        <h2>Inside the work<em>.</em></h2>
+        <h2>Inside the work<em aria-hidden="true">.</em></h2>
         <div className="grid-2">
           <p className="section-copy">A cricket scorer needs to record every ball, even when the connection drops. For Crease, I used IndexedDB to keep scoring available offline.</p>
           <p className="section-copy">Smart Safar, my final-year project, took on a different challenge. I used Socket.IO to deliver public transit location updates as they happen.</p>
         </div>
-        <div className="btn-row"><Link className="btn" href="/studio-work">Explore studio work →</Link></div>
+        <div className="btn-row"><Link className="btn" href="/studio-work">Explore studio work <ArrowRight size={18}/></Link></div>
       </section>
       <Chapters label="Studio practice" title="How I make engineering decisions" items={[
         ["Start with the person using it", "I ask someone to walk me through a real task. What do they check before they commit a change? Which mistakes can they undo? Those answers guide the layout and the data model."],

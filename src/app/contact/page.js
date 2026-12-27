@@ -18,7 +18,7 @@ export default function ContactPage() {
       <div className="contact-intro">
         <p className="folio-label"><i />Contact Husnix</p>
         <h1>Start a <em>project.</em></h1>
-        <p>Tell me who you’re building for and what they need to do. A few sentences are enough to start.</p>
+        <p>Who will use it, and what should they be able to do?</p>
         <div className="channels">
           {channels.map(([Icon, label, value, href]) => (
             <a key={label} href={href}>
@@ -28,6 +28,8 @@ export default function ContactPage() {
             </a>
           ))}
         </div>
+      </div>
+      <div className="contact-bio">
         <p className="contact-owner">Hussnain Ali · Independent developer in Pakistan</p>
         <div className="profiles">
           <a href={company.linkedin}>LinkedIn ↗</a>
@@ -35,9 +37,9 @@ export default function ContactPage() {
           <a href="https://github.com/hussnain-stack14/">GitHub ↗</a>
         </div>
       </div>
-      <div className="contact-panel">
+      <div className="contact-panel" id="enquiry" tabIndex={-1}>
         <h2>Project enquiry</h2>
-        <p>Fields marked * are required.</p>
+        <p>Fields marked * are required. I’ll reply by email with questions or a proposed next step.</p>
         <Suspense fallback={<p role="status">Loading enquiry form…</p>}>
           <ContactForm options={services.map(({slug, shortName}) => [slug, shortName])} />
         </Suspense>

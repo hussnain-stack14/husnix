@@ -24,10 +24,10 @@ export default function ProductsPage() {
               <p className="folio-label">0{index + 1} / {product.category}</p>
               <h2>{product.name}</h2>
               <p className="section-copy">{product.summary}</p>
-              <p className="project-facts">{product.details}</p>
+              <p className="project-facts">{product.status}</p>
               <div className="btn-row">
                 <a className="btn" href={product.live || product.repo}>{product.live ? "Live demo" : "GitHub"} ↗</a>
-                <Link className="btn secondary" href={"/products/" + product.slug} aria-label={"Use cases for " + product.name}>Use cases →</Link>
+                <Link className="btn secondary" href={"/products/" + product.slug} aria-label={"View case study for " + product.name}>View case study →</Link>
               </div>
             </div>
           </article>

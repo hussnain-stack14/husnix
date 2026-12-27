@@ -23,8 +23,12 @@ const groups = {
       { label: "Discuss a product", sub: "Send a brief to Hussnain", href: "/contact" }
     ]}
   ],
-  "/insights": insights.map(article => ({
-    heading: article.category, items: [{ label: article.title, href: "/insights/" + article.slug }]
+  "/insights": [
+    { heading: "Engineering", items: insights.filter(a => ["Build notes", "Software engineering"].includes(a.category)) },
+    { heading: "Product decisions", items: insights.filter(a => !["Build notes", "Software engineering"].includes(a.category)) }
+  ].map(group => ({
+    heading: group.heading,
+    items: group.items.map(article => ({ label: article.title, href: "/insights/" + article.slug }))
   }))
 };
 

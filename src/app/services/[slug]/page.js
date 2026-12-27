@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { pageMetadata } from "@/data/metadata";
 import { notFound } from "next/navigation";
@@ -24,9 +25,9 @@ export default async function ServiceDetail({ params }) {
       <Intro label="All services" back="/services" title={service.name}>{service.summary}</Intro>
       <section className="container folio scope">
         <div>
-          <h2>First release<em>.</em></h2>
+          <h2>First release<em aria-hidden="true">.</em></h2>
           <p>Bring a sample task to our first conversation. We’ll map who does what, agree on one test for success and choose which deliverables belong in the first release.</p>
-          <div className="btn-row"><Link href={enquiry} className="btn">Start a project →</Link><Link className="btn secondary" href={service.example[1]}>{service.example[0]} →</Link></div>
+          <div className="btn-row"><Link href={enquiry} className="btn">Start a project <ArrowRight size={18}/></Link><Link className="btn secondary" href={service.example[1]}>{service.example[0]} <ArrowRight size={18}/></Link></div>
         </div>
         <div><h3>Example deliverables</h3><ul>{service.deliverables.map(item => <li key={item}>{item}</li>)}</ul></div>
       </section>
@@ -34,7 +35,7 @@ export default async function ServiceDetail({ params }) {
         <div className="proof"><h3>Sample acceptance test</h3><p>{service.check}</p></div>
       </Chapters>
       <ReadNext label="Related reading" href={service.path} title={service.related} />
-      <div className="container section"><Link className="btn" href={enquiry}>Discuss {service.shortName} →</Link></div>
+      <div className="container section"><Link className="btn" href={enquiry}>Discuss {service.shortName} <ArrowRight size={18}/></Link></div>
     </>
   );
 }

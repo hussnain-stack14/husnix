@@ -1,5 +1,6 @@
 "use client";
 
+import Screenshot from "../Screenshot";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { Expand, Monitor, Tablet, Smartphone, X, ZoomIn, ZoomOut } from "lucide-react";
@@ -9,25 +10,6 @@ const devices = [
   ["tablet", Tablet],
   ["phone", Smartphone],
 ];
-
-function Screenshot({ src, alt }) {
-  const [state, setState] = useState("loading");
-  const [attempt, retry] = useState(0);
-  return (
-    <>
-      {state === "loading" && <span className="preview-message" role="status">Loading screenshot…</span>}
-      {state === "error" ? (
-        <div className="preview-message" role="alert">
-          Screenshot unavailable.
-          <button onClick={() => { retry(attempt + 1); setState("loading"); }}>Try again</button>
-        </div>
-      ) : (
-        <Image src={attempt ? src + "?retry=" + attempt : src} alt={alt} unoptimized fill loading="eager"
-          onLoad={() => setState("ready")} onError={() => setState("error")} />
-      )}
-    </>
-  );
-}
 
 export default function ProductPreview({ product, variant = "card" }) {
   const dialog = useRef(null);
@@ -40,7 +22,9 @@ export default function ProductPreview({ product, variant = "card" }) {
 
   function select(next) {
     setZoom(false);
-    setIndex((next + devices.length) % devices.length);
+    const selected = (next + devices.length) % devices.length;
+    setIndex(selected);
+    if (dialog.current.open) dialog.current.querySelectorAll(".device-picker button")[selected]?.focus();
   }
 
   return (
@@ -49,8 +33,10 @@ export default function ProductPreview({ product, variant = "card" }) {
         className={frame + " preview-trigger " + (product.screens ? "device-stage " + product.screens : "has-product-image")}
         onClick={() => {
           setOpened(true);
-          select(window.innerWidth < 640 && product.screens ? 2 : 0);
+          const initial = window.innerWidth < 640 && product.screens ? 2 : 0;
+          select(initial);
           dialog.current.showModal();
+          dialog.current.querySelectorAll(".device-picker button")[initial]?.focus({ preventScroll: true });
         }}>
         {product.screens ? (
           <span className="device-set">

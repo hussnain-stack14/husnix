@@ -10,7 +10,7 @@ const sections = [
   ],
   [
     "Preparing a brief",
-    "Downloading the blank project brief requests a text file. Changes you make to the downloaded copy stay in the file you edit. The website does not upload your completed document."
+    "As you type, the enquiry form saves a draft in this tab’s session storage when available. Sending the form or choosing Clear draft removes that copy. Downloading the blank project brief requests a text file. Changes you make to the downloaded copy stay in the file you edit. The website does not upload your completed document."
   ],
   [
     "Sending an enquiry",

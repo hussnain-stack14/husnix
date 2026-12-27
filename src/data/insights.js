@@ -1,5 +1,20 @@
 export const insights = [
   {
+    slug: "smart-safar-location-updates",
+    category: "Build notes",
+    date: "27 Dec 2026",
+    title: "When the bus stops moving on the map",
+    summary: "In Smart Safar, a stationary marker could mean a bus is waiting at a stop or the location feed has gone quiet. How should a rider tell the difference?",
+    heading: "What a location update can prove",
+    sections: [
+      ["Start with the last observation", "For my final-year project, I used Socket.IO to send bus positions to the browser. Each update answers one narrow question. Where was this bus when its position was recorded? A rider deciding when to leave home also needs to know how old that observation is."],
+      ["Separate motion from freshness", "Imagine two buses at the same stop. One reports the same position every few seconds. The other sent a single reading five minutes ago. Their markers look identical. I would show the observation time alongside each marker and label stale readings so a rider can see the difference."],
+      ["Test a quiet connection", "Replay a short trip with a pause at a stop. Keep sending the same coordinates, then interrupt the feed entirely. Check whether a rider can identify the interruption. On reconnect, replay an older message after a newer one and check that the marker stays at the latest known position."]
+    ],
+    path: "/products/smart-safar",
+    related: "See the Smart Safar tracking workflow"
+  },
+  {
     "slug": "building-for-long-term-change",
     "category": "Software engineering",
     "title": "Designing for the second version",
@@ -88,5 +103,5 @@ export const insights = [
 
 export function byline(article) {
   const words = article.sections.flat().join(" ").trim().split(/\s+/).length;
-  return "Hussnain Ali | 23 Dec 2026 | " + Math.ceil(words / 220) + " min read";
+  return "Hussnain Ali | " + (article.date || "23 Dec 2026") + " | " + Math.ceil(words / 220) + " min read";
 }

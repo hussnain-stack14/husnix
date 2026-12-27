@@ -5,7 +5,7 @@ export function Intro({ label, title, children, back }) {
   return (
     <header className="container archive">
       {back ? <Link className="eyebrow" href={back}>← {label}</Link> : <p className="eyebrow">{label}</p>}
-      <h1>{title}<em>.</em></h1>
+      <h1>{title}<em aria-hidden="true">.</em></h1>
       <p className="section-copy">{children}</p>
     </header>
   );

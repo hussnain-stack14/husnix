@@ -6,6 +6,7 @@ const nextConfig = {
       { source: "/products/prompix-gallery", destination: "/products/prompt-gallery", permanent: true },
     ];
   },
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

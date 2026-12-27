@@ -1,5 +1,6 @@
 "use client";
 
+import Screenshot from "./Screenshot";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { ArrowUpRight, ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
@@ -7,6 +8,7 @@ import { ArrowUpRight, ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
 export default function WorkGallery({ items, title }) {
   const dialog = useRef(null);
   const [index, setIndex] = useState(0);
+  const [opened, setOpened] = useState(false);
   const current = items[index];
 
   function step(delta) {
@@ -15,11 +17,12 @@ export default function WorkGallery({ items, title }) {
 
   return (
     <section className="container folio work-gallery">
-      <h2>{title}<em>.</em></h2>
+      <h2>{title}<em aria-hidden="true">.</em></h2>
       <div className="grid-2">
         {items.map((item, i) => (
           <article key={item.image}>
             <button className="work-preview" aria-label={"Open preview of " + item.name} onClick={() => {
+              setOpened(true);
               setIndex(i);
               dialog.current.showModal();
             }}>
@@ -37,14 +40,14 @@ export default function WorkGallery({ items, title }) {
           </article>
         ))}
       </div>
-      <dialog ref={dialog} aria-label={title} onClick={e => {
+      <dialog ref={dialog} onClose={() => setOpened(false)} aria-label={title} onClick={e => {
         if (e.target === dialog.current) dialog.current.close();
       }} onKeyDown={e => {
         if (e.key === "ArrowRight") step(1);
         if (e.key === "ArrowLeft") step(-1);
       }}>
         <div className="work-full">
-          <Image src={"/work/" + current.image} alt={current.alt} fill sizes="95vw" loading="lazy" />
+          {opened && <Screenshot key={current.image} src={"/work/" + current.image} alt={current.alt} />}
         </div>
         <div className="work-controls">
           <span aria-live="polite">{index + 1} / {items.length} · {current.name}</span>

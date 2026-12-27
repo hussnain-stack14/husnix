@@ -12,7 +12,8 @@ export default function CaseStudy({ product, studio = false, children }) {
             <p className="eyebrow">{product.category}</p>
             <h1>{product.name}</h1>
             <p className="section-copy">{product.summary}</p>
-            <p className="project-facts">{product.details}</p>
+            <p className="project-facts">{product.status} · {product.role}</p>
+            <ul className="filters" aria-label="Technology stack">{product.stack.map(tool => <li className="tag" key={tool}>{tool}</li>)}</ul>
             <div className="btn-row">
               <a className="btn" href={product.live || product.repo}>
                 {product.live ? "Live demo" : "View on GitHub"} ↗

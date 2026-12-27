@@ -11,6 +11,7 @@ export const work = [
     repo: github + "vista-real-estate"
   },
   {
+    group: "University projects",
     name: "Forge-res",
     category: "Restaurant · University project | Next.js, Playwright, Newman",
     image: "forge.jpg",
@@ -28,6 +29,7 @@ export const work = [
     url: github + "CafeNova"
   },
   {
+    group: "Concepts",
     name: "Delaqua",
     category: "Salon · Design study",
     image: "delaqua.jpg",
@@ -82,7 +84,8 @@ export const almadina = {
   status: "Storefront demo",
   problem: "A single checkout flow cannot capture every custom size or bulk order.",
   result: "I built separate paths for catalogue purchases, custom covers and wholesale quotes. The storefront demonstrates how buyers can specify measurements before asking for a price.",
-  details: "Storefront demo | Catalogue and enquiries | Next.js, Express, MongoDB",
+  role: "Catalogue and enquiries",
+    stack: ["Next.js","Express","MongoDB"],
   name: "Almadina Tarpal House",
   slug: "almadina-tarpal-house",
   live: "https://almadina-tarpal.netlify.app/",

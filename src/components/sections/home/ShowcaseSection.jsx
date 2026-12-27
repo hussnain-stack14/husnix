@@ -5,26 +5,26 @@ import { products } from "@/data/products";
 
 import { almadina } from "@/data/work";
 
-const selectedWork = [...products, almadina];
+const featured = [almadina, products.find(p => p.slug === "crease")];
 
-export default function ShowcaseSection({ archive = false }) {
+export default function ShowcaseSection({ archive = false, items = featured }) {
   return (
     <section className="container folio work-gallery" id="work">
       <div className="folio-heading">
-        <h2>Selected work<em>.</em></h2>
+        <h2>Selected work<em aria-hidden="true">.</em></h2>
         <Link href={archive ? "https://github.com/hussnain-stack14/" : "/studio-work"}>
           {archive ? "GitHub profile" : "View all work"} {archive ? <ArrowUpRight size={18}/> : "→"}
         </Link>
       </div>
       <div className="grid-2">
-        {(archive ? selectedWork : [almadina, products.find(p => p.slug === "crease")]).map(product => (
+        {items.map(product => (
           <article key={product.slug}>
             <ProductPreview product={product}/>
             <small>{product.status}</small>
             <h3>{product.name}</h3>
             <p>{product.result}</p>
             <div className="case-actions">
-              <Link href={(product === almadina ? "/studio-work/" : "/products/") + product.slug} aria-label={"View case study for " + product.name}>View case study →</Link>
+              <Link href={(product.slug === almadina.slug ? "/studio-work/" : "/products/") + product.slug} aria-label={"View case study for " + product.name}>View case study →</Link>
               <a href={product.live} aria-label={"Live demo for " + product.name}>Live demo ↗</a>
             </div>
           </article>
