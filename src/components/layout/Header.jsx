@@ -1,45 +1,107 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Wordmark from "./Wordmark";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight } from "lucide-react";
-import { mainNavigation } from "@/data/navigation";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import Wordmark from "./Wordmark";
 
-export default function Header() {
-  const [open, setOpen] = useState(false);
+export default function Header({ links }) {
   const pathname = usePathname();
-  const isActive = (href) => href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const header = useRef(null);
+  const toggle = useRef(null);
+  const [mobile, setMobile] = useState(false);
+  const [active, setActive] = useState("");
+  const [notice, setNotice] = useState(true);
+
+  function close() {
+    setMobile(false);
+    setActive("");
+  }
+
   useEffect(() => {
-    const closeOnEscape = (event) => {
-      if (event.key === "Escape") setOpen(false);
+    function outside(event) {
+      if (!header.current?.contains(event.target)) close();
+    }
+    const breakpoint = matchMedia("(max-width: 900px)");
+    breakpoint.addEventListener("change", close);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    window.addEventListener("popstate", close);
+    return () => {
+      breakpoint.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      window.removeEventListener("popstate", close);
     };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
   }, []);
+
   return (
-    <header className="site-header">
-      <div className="container" style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <Link href="/" onClick={()=>setOpen(false)} aria-label="Husnix home">
-          <Wordmark />
-        </Link>
-        <nav className="desktop-nav" aria-label="Primary navigation" style={{ display: "flex", alignItems: "center", gap: 28 }}>
-          {mainNavigation.map((item) => <Link key={item.href} href={item.href} className={isActive(item.href) ? "active" : ""} style={{ color: "var(--color-muted)", fontSize: 14 }}>{item.label}</Link>)}
-        </nav>
-        <Link className="header-cta" href="/contact" style={{ display: "flex", minHeight: 42, alignItems: "center", gap: 8, border: "1px solid var(--color-primary)", borderRadius: 7, background: "var(--color-primary)", padding: "10px 14px", fontSize: 14, fontWeight: 700 }}>
-          Start a project <ArrowUpRight size={16} />
-        </Link>
-        <button type="button" className="menu-button" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} style={{ display: "none", border: 0, background: "transparent", color: "var(--color-text)" }}>
-          {open ? <X /> : <Menu />}
-        </button>
-      </div>
-      {open && (
-        <nav className="mobile-nav" aria-label="Mobile navigation">
-          {mainNavigation.map((item) => <Link key={item.href} href={item.href} onClick={() => setOpen(false)} style={{ padding: "12px 0", borderBottom: "1px solid var(--color-border)" }}>{item.label}</Link>)}
-          <Link className="mobile-project-link" href="/contact" onClick={() => setOpen(false)}>Start a project <ArrowUpRight size={16} /></Link>
-        </nav>
-      )}
-    </header>
+    <>
+      <a href="#main" className="skip">Skip to content</a>
+      {notice && <div className="news-strip">
+        <Link href="/products/almadina-tarpal-house">Explore Almadina Tarpal House · View project <ArrowUpRight size={15}/></Link>
+        <button aria-label="Dismiss announcement" onClick={() => setNotice(false)}><X size={16}/></button>
+      </div>}
+      <header className="studio-header" ref={header}
+        onPointerLeave={e => { if (e.pointerType === "mouse" && !mobile && !header.current.querySelector(".mega :focus-visible")) setActive(""); }}
+        onClick={e => { if (e.target.closest("a")) close(); }}
+        onKeyDown={e => {
+          if (e.key !== "Escape") return;
+          if (active) {
+            header.current.querySelector('[aria-expanded="true"].nav-trigger')?.focus();
+            setActive("");
+          } else if (mobile) {
+            close();
+            toggle.current.focus();
+          }
+        }}>
+        <div className="container nav-line">
+          <Link href="/" aria-label="Husnix home" onMouseEnter={() => setActive("")}><Wordmark/></Link>
+          <button className="nav-toggle" ref={toggle} aria-expanded={mobile} aria-controls="primary-nav"
+            aria-label={mobile ? "Close menu" : "Open menu"} onClick={() => {setMobile(!mobile); setActive("");}}>
+            {mobile ? <X/> : <Menu/>}
+          </button>
+          <nav id="primary-nav" aria-label="Primary navigation" className={mobile ? "expanded" : ""}>
+            {links.map(({ label, href, groups }) => {
+              const open = active === href;
+              const current = pathname === href || pathname.startsWith(href + "/");
+              const id = "panel-" + href.slice(1);
+              return (
+                <div className="nav-entry" key={href}
+                  onPointerEnter={e => { if (!mobile && e.pointerType === "mouse") setActive(groups ? href : ""); }}
+                  onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget) && open) setActive(""); }}>
+                  <Link href={href} aria-current={pathname === href ? "page" : undefined} className={current ? "current" : ""}>{label}</Link>
+                  {groups && <>
+                    <button className="nav-trigger" aria-controls={id} aria-label={label + " menu"} aria-expanded={open}
+                      onClick={() => setActive(open ? "" : href)}>
+                      <ChevronDown size={16}/>
+                    </button>
+                    <div className="mega" hidden={!open} id={id}>
+                      <div className="container mega-columns">
+                        {groups.map(({ heading, items }) => (
+                          <div key={heading}>
+                            <p>{heading}</p>
+                            {items.map(item => (
+                              <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+                                {item.image && <Image src={item.image} width={94} height={62} alt=""/>}
+                                <span>{item.label}{item.sub && <small>{item.sub}</small>}</span>
+                              </Link>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                      <Link className="container mega-more" href={href}>View all {label.toLowerCase()} <ArrowUpRight size={16}/></Link>
+                    </div>
+                  </>}
+                </div>
+              );
+            })}
+            <Link className="nav-contact" href="/contact" onMouseEnter={() => setActive("")}>Start a project <ArrowUpRight size={16}/></Link>
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }

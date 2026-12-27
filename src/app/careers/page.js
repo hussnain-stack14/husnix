@@ -1,6 +1,7 @@
+import { pageMetadata } from "@/data/metadata";
 import { Intro, Chapters, ReadNext } from "@/components/sections/Editorial";
 
-export const metadata = { title: "Careers", description: "Husnix is an independent studio run by Hussnain Ali in Pakistan. There are no open roles or internships, and the studio is not collecting applications." };
+export const metadata = pageMetadata("/careers", { title: "Careers", description: "Husnix is an independent studio run by Hussnain Ali in Pakistan. There are no open roles or internships, and the studio is not collecting applications." });
 
 const sections = [
   [
@@ -22,7 +23,7 @@ export default function Page() {
     <>
       <Intro label="Working at Husnix" title="No current openings">Husnix is an independent studio run by Hussnain Ali in Pakistan. There are no open roles or internships, and the studio is not collecting applications.</Intro>
       <Chapters label="Studio practice" title="What the work involves" items={sections} />
-      <ReadNext label="Explore" href="/studio-work" title="Explore the projects behind the studio" />
+      <ReadNext label="Studio work" href="/studio-work" title="Explore the projects behind the studio" />
     </>
   );
 }

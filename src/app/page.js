@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/data/metadata";
 import { Chapters } from "@/components/sections/Editorial";
 import WorkGallery from "@/components/sections/WorkGallery";
 import { work } from "@/data/work";
@@ -7,6 +8,8 @@ import HeroSection from "@/components/sections/home/HeroSection";
 import ShowcaseSection from "@/components/sections/home/ShowcaseSection";
 import FinalCTASection from "@/components/sections/home/FinalCTASection";
 import { services } from "@/data/services";
+
+export const metadata = pageMetadata("/", { title: { absolute: "HUSNIX | Independent Software Studio" }, description: "Explore web applications, business tools and software projects by Hussnain Ali in Pakistan." });
 
 export default function Home() {
   return (

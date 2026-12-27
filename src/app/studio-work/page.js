@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/data/metadata";
 import Link from "next/link";
 import ShowcaseSection from "@/components/sections/home/ShowcaseSection";
 import FinalCTASection from "@/components/sections/home/FinalCTASection";
@@ -6,10 +7,10 @@ import { Intro } from "@/components/sections/Editorial";
 import { work } from "@/data/work";
 import { ArrowUpRight } from "lucide-react";
 
-export const metadata = {
+export const metadata = pageMetadata("/studio-work", {
   title: "Studio Work",
   description: "Products, business software and independent projects by Hussnain Ali.",
-};
+});
 
 const projects = [
 

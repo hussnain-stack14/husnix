@@ -1,8 +1,9 @@
+import { pageMetadata } from "@/data/metadata";
 import { Chapters } from "@/components/sections/Editorial";
 import Link from "next/link";
 import FinalCTASection from "@/components/sections/home/FinalCTASection";
 
-export const metadata = { title: "About", description: "Meet Hussnain Ali, the developer behind Husnix." };
+export const metadata = pageMetadata("/about", { title: "About", description: "Meet Hussnain Ali, the developer behind Husnix." });
 
 export default function AboutPage() {
   return (
@@ -10,7 +11,7 @@ export default function AboutPage() {
       <section className="container archive">
         <p className="eyebrow">About Husnix</p>
         <h1>Hussnain Ali<em>.</em></h1>
-        <p className="section-copy">I’m a developer based in Pakistan. Husnix is my independent studio for web products and custom business software.</p>
+        <p className="section-copy">I’m a developer based in Pakistan. Husnix is my independent studio for web products and custom business software. You work directly with me from the first sketch through development, testing and handover.</p>
       </section>
       <section className="container folio">
         <h2>Inside the work<em>.</em></h2>

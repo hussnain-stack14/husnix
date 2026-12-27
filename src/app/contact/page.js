@@ -1,8 +1,9 @@
+import { pageMetadata } from "@/data/metadata";
 import { ArrowUpRight, Download, Mail, MessageCircle, Plus } from "lucide-react";
 import { company } from "@/data/company";
 import ContactForm from "@/components/sections/contact/ContactForm";
 
-export const metadata = { title: "Contact", description: "Discuss your project with Hussnain Ali by email, WhatsApp or the Husnix enquiry form." };
+export const metadata = pageMetadata("/contact", { title: "Contact", description: "Discuss your project with Hussnain Ali by email, WhatsApp or the Husnix enquiry form." });
 
 const channels = [
   [Mail, "Email", company.email, "mailto:" + company.email],

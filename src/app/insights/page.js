@@ -1,8 +1,9 @@
+import { pageMetadata } from "@/data/metadata";
 import Link from "next/link";
 import { Intro } from "@/components/sections/Editorial";
-import { insights } from "@/data/insights";
+import { insights, byline } from "@/data/insights";
 
-export const metadata = { title: "Insights", description: "Worked examples for evaluating automation, designing shared accounts and managing change in software." };
+export const metadata = pageMetadata("/insights", { title: "Insights", description: "Worked examples for evaluating automation, designing shared accounts and managing change in software." });
 
 export default function InsightsPage() {
   return (
@@ -14,7 +15,7 @@ export default function InsightsPage() {
         {insights.map(article => (
           <Link href={"/insights/" + article.slug} key={article.slug}>
             <span className="eyebrow">{article.category}</span>
-            <div><h2>{article.title}</h2><p>{article.summary}</p><span className="text-link">Read article →</span></div>
+            <div><h2>{article.title}</h2><div className="byline">{byline(article)}</div><p>{article.summary}</p><span className="text-link">Read article →</span></div>
           </Link>
         ))}
       </section>

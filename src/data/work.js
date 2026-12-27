@@ -3,7 +3,7 @@ const github = "https://github.com/hussnain-stack14/";
 export const work = [
   {
     name: "Vista",
-    category: "Real estate",
+    category: "Real estate demo | Next.js, React Three Fiber, GSAP",
     image: "vista.jpg",
     ratio: 1376 / 768,
     alt: "Vista property listings and a mobile walkthrough of a modern residence.",
@@ -13,7 +13,7 @@ export const work = [
   },
   {
     name: "Forge-res",
-    category: "Restaurant · University project",
+    category: "Restaurant · University project | Next.js, Playwright, Newman",
     image: "forge.jpg",
     ratio: 1227 / 864,
     alt: "Forge burger menu across desktop, tablet and mobile layouts.",
@@ -23,7 +23,7 @@ export const work = [
   },
   {
     name: "Cafe Nova",
-    category: "Hospitality",
+    category: "Hospitality | Next.js, Tailwind CSS",
     image: "cafe-nova.jpg",
     ratio: 1376 / 768,
     alt: "Cafe Nova exterior, dining room and phone walkthrough design.",
@@ -48,7 +48,7 @@ export const work = [
   },
   {
     name: "EcoShop",
-    category: "E-commerce",
+    category: "E-commerce demo",
     image: "ecoshop.png",
     alt: "EcoShop product catalogue, category filters and cap detail view.",
     copy: "A shopper with a budget can narrow the catalogue by price and category, compare items side by side and open a product for a closer look. On a phone the product takes priority over the filter panel.",
@@ -63,11 +63,11 @@ export const work = [
     url: github + "hot-saucy-food"
   },
   {
-    name: "PromptHub",
+    name: "Prompt Gallery",
     category: "Creative tools · MERN",
     image: "prompt.png",
     alt: "Dark prompt gallery with portrait references and topic filters.",
-    copy: "A creator can start from an image and look at the wording behind it. This MERN project brings image references and prompt text together to help compare ways of describing a scene.",
+    copy: "The source repository is named PromptHub. A creator can start from an image and look at the wording behind it. This MERN project brings image references and prompt text together to help compare ways of describing a scene.",
     url: "https://promptix-gallery.vercel.app/",
     repo: github + "PromptHub"
   }

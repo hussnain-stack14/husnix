@@ -1,6 +1,7 @@
+import { pageMetadata } from "@/data/metadata";
 import { Intro, Chapters, ReadNext } from "@/components/sections/Editorial";
 
-export const metadata = { title: "Privacy Policy", description: "This page describes how the Husnix website handles a visit, a project brief and an enquiry. Individual products and external sites have their own data practices." };
+export const metadata = pageMetadata("/privacy-policy", { title: "Privacy Policy", description: "This page describes how the Husnix website handles a visit, a project brief and an enquiry. Individual products and external sites have their own data practices." });
 
 const sections = [
   [

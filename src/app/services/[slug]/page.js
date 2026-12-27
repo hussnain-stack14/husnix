@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/data/metadata";
 import { notFound } from "next/navigation";
 import { Intro, Chapters, ReadNext } from "@/components/sections/Editorial";
 import FinalCTASection from "@/components/sections/home/FinalCTASection";
@@ -12,7 +13,7 @@ async function getService(params) {
 
 export async function generateMetadata({ params }) {
   const service = await getService(params);
-  return { title: service.name, description: service.summary };
+  return pageMetadata("/services/" + service.slug, { title: service.name, description: service.summary });
 }
 
 export default async function ServiceDetail({ params }) {

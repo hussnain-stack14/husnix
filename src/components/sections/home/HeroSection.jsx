@@ -115,7 +115,7 @@ export default function HeroSection() {
       <div>
         <div className="folio-label"><i /> Hussnain Ali · Pakistan</div>
         <h1>Independent<br />software <em>studio.</em></h1>
-        <p>Husnix designs and builds web applications, business tools and digital products for founders and teams.</p>
+        <p>I build web apps that help teams track orders, manage stock and answer customer requests in one place.</p>
         <div className="btn-row">
           <Link className="btn" href="#work">Explore work <ArrowDown size={18}/></Link>
           <Link className="btn secondary" href="/contact">Start a project <ArrowUpRight size={18}/></Link>

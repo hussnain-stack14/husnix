@@ -81,3 +81,8 @@ export const insights = [
     "related": "Explore SaaS development"
   }
 ];
+
+export function byline(article) {
+  const words = article.sections.flat().join(" ").trim().split(/\s+/).length;
+  return "Hussnain Ali | 23 Dec 2026 | " + Math.ceil(words / 220) + " min read";
+}

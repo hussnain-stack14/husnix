@@ -21,7 +21,7 @@ export default function ShowcaseSection({ archive = false }) {
                 <h3>{product.name} <ArrowUpRight size={20}/></h3>
                 <p>{product.category}</p>
               </Link>
-              <a className="btn secondary" href={product.live || product.repo} aria-label={"Open " + product.name}>
+              <a className="btn secondary" href={product.live || product.repo} aria-label={(product.live ? "Live demo for " : "GitHub for ") + product.name}>
                 {product.live ? "Live demo" : "GitHub"} ↗
               </a>
             </div>

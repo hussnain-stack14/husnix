@@ -1,5 +1,6 @@
 export const products = [
   {
+    details: "Independent product | Scoring and offline storage | Next.js, IndexedDB",
     name: "Crease",
     slug: "crease",
     live: "https://creaseweb.com/app",
@@ -19,6 +20,7 @@ export const products = [
     related: "Building web apps for unreliable connections"
   },
   {
+    details: "Final-year project | Live tracking | Next.js, Express, MongoDB, Socket.IO",
     name: "Smart Safar",
     slug: "smart-safar",
     live: "https://smart-safar-fyp.vercel.app/",
@@ -38,6 +40,7 @@ export const products = [
     related: "Connecting a live data source to a web app"
   },
   {
+    details: "Storefront demo | Catalogue and enquiries | Next.js, Express, MongoDB",
     name: "Almadina Tarpal House",
     slug: "almadina-tarpal-house",
     live: "https://almadina-tarpal.netlify.app/",
@@ -58,16 +61,18 @@ export const products = [
     related: "Designing software for orders and inventory"
   },
   {
-    name: "Prompix Gallery",
-    slug: "prompix-gallery",
+    details: "Web demo | Gallery and search | MongoDB, Express, React, Node.js",
+    name: "Prompt Gallery",
+    slug: "prompt-gallery",
+    repo: "https://github.com/hussnain-stack14/PromptHub",
     live: "https://promptix-gallery.vercel.app/",
     category: "Image prompt gallery",
     image: "/products/prompix-gallery.png",
-    imageAlt: "Prompix Gallery image collection across desktop, tablet and phone screens.",
+    imageAlt: "Prompt Gallery image collection across desktop, tablet and phone screens.",
     summary: "Browse image references alongside the prompts behind them. A separate admin panel gives the curator a place to maintain the collection.",
     features: ["Visual references", "Prompt text", "Admin panel"],
     question: "How do you describe a visual style?",
-    approach: "A phrase like “soft studio light” can mean different things to two people. Pairing an image with its prompt gives them a shared example. Prompix focuses on discovery and curation. Creators can take an idea into their preferred image tool, where results will vary by model and settings.",
+    approach: "A phrase like “soft studio light” can mean different things to two people. Pairing an image with its prompt gives them a shared example. Prompt Gallery focuses on discovery and curation. Creators can take an idea into their preferred image tool, where results will vary by model and settings.",
     cases: [
       ["Prepare a creative brief", "A designer finds a reference with the right lighting for a product shoot. They use its prompt to describe the angle, background and shadows they want in the brief."],
       ["Study how wording changes a result", "A creator starts with a gallery example, then changes a single phrase in an external image tool. Keeping the subject fixed makes it easier to compare two lighting treatments."],

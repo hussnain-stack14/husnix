@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/data/metadata";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import ProductPreview from "@/components/sections/products/ProductPreview";
@@ -13,7 +14,7 @@ async function getProduct(params) {
 
 export async function generateMetadata({ params }) {
   const product = await getProduct(params);
-  return { title: product.name, description: product.summary };
+  return pageMetadata("/products/" + product.slug, { title: product.name, description: product.summary });
 }
 
 export default async function ProductDetail({ params }) {
@@ -28,6 +29,7 @@ export default async function ProductDetail({ params }) {
             <p className="eyebrow">{product.category}</p>
             <h1>{product.name}</h1>
             <p className="section-copy">{product.summary}</p>
+              <p className="project-facts">{product.details}</p>
             <div className="btn-row">
               <a className="btn" href={product.live || product.repo}>
                 {product.live ? "Visit " + product.name : "View on GitHub"} ↗

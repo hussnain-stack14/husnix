@@ -451,3 +451,5 @@ html:has(#nl-badge-frame) .whatsapp-float {
   .contact-intro h1 { margin-block: 16px; }
 }
 @media(max-width: 1350px) { body:has(.enquiry) .whatsapp-float { display: none; } }
+
+.project-facts, .byline { font-size:14px; color:var(--color-muted); margin:14px 0; line-height:1.6 }

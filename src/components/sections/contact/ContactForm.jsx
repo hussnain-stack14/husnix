@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export default function ContactForm() {
+  const pending = useRef(false);
   const router = useRouter();
   const [values, setValues] = useState({ name: "", email: "", company: "", projectType: "", budget: "", timeline: "", description: "" });
   const [errors, setErrors] = useState({});
@@ -17,6 +18,8 @@ export default function ContactForm() {
 
   async function submit(event) {
     event.preventDefault();
+    if (pending.current || event.currentTarget.elements.website.value) return;
+    setStatus("idle");
     const nextErrors = {};
     if (!values.name.trim()) nextErrors.name = "Please enter your name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) nextErrors.email = "Please enter a valid email.";
@@ -24,17 +27,21 @@ export default function ContactForm() {
     if (values.description.trim().length < 20) nextErrors.description = "Please describe the project in at least 20 characters.";
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
+    pending.current = true;
     setStatus("loading");
 
     const formData = new FormData(event.currentTarget);
+    for (const [key, value] of Object.entries(values)) formData.set(key, value.trim());
     try {
       const response = await fetch("/forms.html", {
         method: "POST",
+        signal: AbortSignal.timeout(20000),
         body: new URLSearchParams(formData),
       });
       if (!response.ok) throw new Error("Submission failed");
       router.replace("/thank-you");
     } catch {
+      pending.current = false;
       setStatus("error");
     }
   }
@@ -58,8 +65,8 @@ export default function ContactForm() {
             </button>
             <Link href="/privacy-policy">Privacy policy</Link>
           </div>
-          {status === "error" && <p role="alert" className="error">Please retry or contact Hussnain by email or WhatsApp.</p>}
-          <small>Leave out passwords and confidential information.</small>
+          {status === "error" && <p role="alert" className="error">I couldn’t confirm your submission. Your details are still here. Try again or contact me by email or WhatsApp.</p>}
+          <small>Netlify Forms stores your brief. I review it and reply by email with questions or a proposed next step. Leave out passwords and confidential information.</small>
         </div>
       </div>
     </form>

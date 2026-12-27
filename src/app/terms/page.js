@@ -1,6 +1,7 @@
+import { pageMetadata } from "@/data/metadata";
 import { Intro, Chapters, ReadNext } from "@/components/sections/Editorial";
 
-export const metadata = { title: "Terms of Use", description: "Husnix is Hussnain Ali’s independent software studio. This site presents software projects, engineering articles and examples of services you can discuss with the studio." };
+export const metadata = pageMetadata("/terms", { title: "Terms of Use", description: "Husnix is Hussnain Ali’s independent software studio. This site presents software projects, engineering articles and examples of services you can discuss with the studio." });
 
 const sections = [
   [

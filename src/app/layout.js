@@ -1,10 +1,11 @@
 import "./globals.css";
+import "@/components/layout/navigation.css";
 import { company } from "@/data/company";
-import Header from "@/components/layout/Header";
+import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
 
 export const metadata = {
-  metadataBase: new URL("https://husnix.com"),
+  metadataBase: new URL("https://husnix.netlify.app"),
   title: { default: "HUSNIX — Independent Software Studio", template: "%s | HUSNIX" },
   description: "HUSNIX builds software products and custom technology solutions.",
   openGraph: {
@@ -18,8 +19,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body>
-        <Header />
-        <main>{children}</main>
+        <Navigation />
+        <main id="main">{children}</main>
         <Footer />
         <a className="whatsapp-float" href={company.whatsapp} aria-label="Chat with Hussnain on WhatsApp" title="Chat on WhatsApp">
           <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
