@@ -7,6 +7,10 @@ export const insights = [
     "heading": "Where does a correction belong?",
     "sections": [
       [
+        "Keep the match on the device",
+        "In Crease, I used IndexedDB so a scorer can record a ball without waiting for a network response. That choice makes the browser part of the storage system. Clearing site data can remove the record, and opening another device does not transfer the match. A useful first check is to disconnect, score an over, then reopen the scorecard in the same browser."
+      ],
+      [
         "Start with the awkward edit",
         "Imagine a scorer changes a four to a six. The batter’s total, the team score and the bowler’s figures all change. If each screen saves its own copy of the score, one missed update can leave three plausible answers. Ask which record you would trust to rebuild the others."
       ],

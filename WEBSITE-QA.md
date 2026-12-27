@@ -2,10 +2,10 @@
 
 Local production build, 27 December 2026
 
-- Production build and source lint passed.
-- Chrome and Edge opened 24 pages. No horizontal overflow was detected at 360, 390, 768, 1024 or 1440 CSS pixels. Chrome decoded the images in the initial page markup.
-- On the homepage, open Products with the mobile menu or hover on desktop. The grouped panel appeared at all five widths. Escape closed it. The previous gallery URL redirected to /products/prompt-gallery.
-- On Contact, submit an empty form to see required-field errors. With valid data, submit twice immediately, simulate a 503 response and retry with a 200 response. Both browsers made two requests total and reached /thank-you. The tests intercepted requests locally.
-- The four product demos, Vista, Forge, EcoShop, Devixa and the personal portfolio returned HTTP 200. This checks the landing pages only.
-- Lighthouse mobile homepage scores were 98 for performance and 100 each for accessibility, best practices and SEO. The four demo links passed the visible-label check after correction. Local results can differ from production.
-- Before relying on enquiry notifications, confirm Netlify form detection, verified submissions, spam filtering and email delivery with an authorized live submission. Production settings and inbox delivery were outside this local test.
+- The production build passed. Chrome and Edge exercised 25 routes at 320, 375, 390, 768, 901, 1024, 1363 and 1440 CSS pixels. A separate Chrome sweep found no horizontal overflow. These were desktop browser viewports.
+- Open Products from the mobile menu or hover on desktop. Escape closes the panel. With reduced motion enabled, the artwork starts paused. Next changes Orbit to Helix. View selected work lands just below the header.
+- Open Crease, switch to Phone and press Escape. Focus returned to the preview trigger. Blocking the Promptix Gallery screenshot produced a retry button that recovered when the image was available again.
+- Start a project on each service page. All six links preselected their service. The catch-all choice and the brief FAQ worked.
+- On Contact, an empty submission exposed required-field errors. With valid data, submitting twice immediately, simulating a 503 and retrying with a 200 produced two requests and the thank-you page. Requests were intercepted locally. A separate local check of the Netlify handler rejected a short description and forwarded a valid one to a stub.
+- The mobile Lighthouse homepage run scored 94 for performance and 100 each for accessibility, best practices and SEO. These are lab scores.
+- Live form processing, spam filtering, email delivery, physical devices and field performance remain unverified.

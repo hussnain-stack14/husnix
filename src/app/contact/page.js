@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { services } from "@/data/services";
 import { pageMetadata } from "@/data/metadata";
 import { ArrowUpRight, Download, Mail, MessageCircle, Plus } from "lucide-react";
 import { company } from "@/data/company";
@@ -36,7 +38,9 @@ export default function ContactPage() {
       <div className="contact-panel">
         <h2>Project enquiry</h2>
         <p>Fields marked * are required.</p>
-        <ContactForm />
+        <Suspense fallback={<p role="status">Loading enquiry form…</p>}>
+          <ContactForm options={services.map(({slug, shortName}) => [slug, shortName])} />
+        </Suspense>
       </div>
       <details className="brief-help">
         <summary>What should I include in my brief? <Plus size={20}/></summary>

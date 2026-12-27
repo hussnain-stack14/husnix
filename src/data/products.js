@@ -1,5 +1,8 @@
 export const products = [
   {
+    status: "Independent product",
+    problem: "A scorer can lose connectivity mid-over.",
+    result: "I built the scoring interface and browser storage. On the same device, the scorer can keep recording deliveries offline and reopen a saved scorecard.",
     details: "Independent product | Scoring and offline storage | Next.js, IndexedDB",
     name: "Crease",
     slug: "crease",
@@ -20,6 +23,9 @@ export const products = [
     related: "Building web apps for unreliable connections"
   },
   {
+    status: "University project",
+    problem: "A timetable alone cannot show whether a bus is approaching.",
+    result: "I connected the map to a Socket.IO feed. With a running feed, riders can follow successive bus positions without refreshing the page.",
     details: "Final-year project | Live tracking | Next.js, Express, MongoDB, Socket.IO",
     name: "Smart Safar",
     slug: "smart-safar",
@@ -40,6 +46,9 @@ export const products = [
     related: "Connecting a live data source to a web app"
   },
   {
+    status: "Web demo",
+    problem: "A reference image alone leaves the wording behind it unclear.",
+    result: "I built a searchable gallery and a curator interface. The demo pairs each image with its prompt so creators can compare descriptions.",
     details: "Web demo | Gallery and search | MongoDB, Express, React, Node.js",
     name: "Promptix Gallery",
     slug: "prompt-gallery",

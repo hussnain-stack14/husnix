@@ -9,25 +9,23 @@ const selectedWork = [...products, almadina];
 
 export default function ShowcaseSection({ archive = false }) {
   return (
-    <section className="container folio" id="work">
+    <section className="container folio work-gallery" id="work">
       <div className="folio-heading">
         <h2>Selected work<em>.</em></h2>
         <Link href={archive ? "https://github.com/hussnain-stack14/" : "/studio-work"}>
-          {archive ? "GitHub profile" : "View all work"} <ArrowUpRight size={18}/>
+          {archive ? "GitHub profile" : "View all work"} {archive ? <ArrowUpRight size={18}/> : "→"}
         </Link>
       </div>
       <div className="grid-2">
-        {selectedWork.map(product => (
+        {(archive ? selectedWork : [almadina, products.find(p => p.slug === "crease")]).map(product => (
           <article key={product.slug}>
             <ProductPreview product={product}/>
-            <div className="study-links">
-              <Link href={(product === almadina ? "/studio-work/" : "/products/") + product.slug}>
-                <h3>{product.name} <ArrowUpRight size={20}/></h3>
-                <p>{product === almadina && "Website · "}{product.category}</p>
-              </Link>
-              <a className="btn secondary" href={product.live || product.repo} aria-label={(product.live ? "Live demo for " : "GitHub for ") + product.name}>
-                {product.live ? "Live demo" : "GitHub"} ↗
-              </a>
+            <small>{product.status}</small>
+            <h3>{product.name}</h3>
+            <p>{product.result}</p>
+            <div className="case-actions">
+              <Link href={(product === almadina ? "/studio-work/" : "/products/") + product.slug} aria-label={"View case study for " + product.name}>View case study →</Link>
+              <a href={product.live} aria-label={"Live demo for " + product.name}>Live demo ↗</a>
             </div>
           </article>
         ))}

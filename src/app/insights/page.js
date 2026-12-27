@@ -15,7 +15,7 @@ export default function InsightsPage() {
         {insights.map(article => (
           <Link href={"/insights/" + article.slug} key={article.slug}>
             <span className="eyebrow">{article.category}</span>
-            <div><h2>{article.title}</h2><div className="byline">{byline(article)}</div><p>{article.summary}</p><span className="text-link">Read article →</span></div>
+            <div><h2>{article.title} →</h2><div className="byline">{byline(article)}</div><p>{article.summary}</p></div>
           </Link>
         ))}
       </section>

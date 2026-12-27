@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Wordmark from "./Wordmark";
 
 export default function Header({ links }) {
@@ -13,7 +13,6 @@ export default function Header({ links }) {
   const toggle = useRef(null);
   const [mobile, setMobile] = useState(false);
   const [active, setActive] = useState("");
-  const [notice, setNotice] = useState(true);
 
   function close() {
     setMobile(false);
@@ -40,10 +39,6 @@ export default function Header({ links }) {
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>
-      {notice && <div className="news-strip">
-        <Link href="/studio-work/almadina-tarpal-house">Explore Almadina Tarpal House · View project <ArrowUpRight size={15}/></Link>
-        <button aria-label="Dismiss announcement" onClick={() => setNotice(false)}><X size={16}/></button>
-      </div>}
       <header className="studio-header" ref={header}
         onPointerLeave={e => { if (e.pointerType === "mouse" && !mobile && !header.current.querySelector(".mega :focus-visible")) setActive(""); }}
         onClick={e => { if (e.target.closest("a")) close(); }}
@@ -92,13 +87,13 @@ export default function Header({ links }) {
                           </div>
                         ))}
                       </div>
-                      <Link className="container mega-more" href={href}>View all {label.toLowerCase()} <ArrowUpRight size={16}/></Link>
+                      <Link className="container mega-more" href={href}>View all {label.toLowerCase()} <ArrowRight size={16}/></Link>
                     </div>
                   </>}
                 </div>
               );
             })}
-            <Link className="nav-contact" href="/contact" onMouseEnter={() => setActive("")}>Start a project <ArrowUpRight size={16}/></Link>
+            <Link className="nav-contact" href="/contact" onMouseEnter={() => setActive("")}>Start a project <ArrowRight size={16}/></Link>
           </nav>
         </div>
       </header>

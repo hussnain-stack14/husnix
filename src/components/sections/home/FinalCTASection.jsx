@@ -7,7 +7,7 @@ export default function FinalCTASection() {
     <section className="section cta">
       <Container style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 30 }}>
         <div><p className="eyebrow">Work with Husnix</p><h2 className="section-title" style={{ marginBottom: 0 }}>What are you building?</h2></div>
-        <Button href="/contact">Start a Project <ArrowRight size={18} /></Button>
+        <Button href="/contact">Start a project <ArrowRight size={18} /></Button>
       </Container>
     </section>
   );

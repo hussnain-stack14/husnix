@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, ArrowLeft, ArrowRight, ArrowDown, ArrowUpRight } from "lucide-react";
+import { Pause, Play, ArrowLeft, ArrowRight, ArrowDown } from "lucide-react";
 
 const forms = ["Orbit", "Helix", "Ripple"];
 
@@ -114,11 +114,11 @@ export default function HeroSection() {
     <section ref={hero} className="container introduction">
       <div>
         <div className="folio-label"><i /> Hussnain Ali · Pakistan</div>
-        <h1>Independent<br />software <em>studio.</em></h1>
+        <h1>Simpler operations<br />with <em>custom software.</em></h1>
         <p>I build web apps that help teams track orders, manage stock and answer customer requests in one place.</p>
         <div className="btn-row">
-          <Link className="btn" href="#work">Explore work <ArrowDown size={18}/></Link>
-          <Link className="btn secondary" href="/contact">Start a project <ArrowUpRight size={18}/></Link>
+          <Link className="btn" href="/contact">Start a project <ArrowRight size={18}/></Link>
+          <Link className="btn secondary" href="#work">View selected work <ArrowDown size={18}/></Link>
         </div>
       </div>
       <figure className="study">

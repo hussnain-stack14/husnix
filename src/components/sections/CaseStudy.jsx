@@ -15,7 +15,7 @@ export default function CaseStudy({ product, studio = false, children }) {
             <p className="project-facts">{product.details}</p>
             <div className="btn-row">
               <a className="btn" href={product.live || product.repo}>
-                {product.live ? "Visit " + product.name : "View on GitHub"} ↗
+                {product.live ? "Live demo" : "View on GitHub"} ↗
               </a>
               <a className="btn secondary" href="#use-cases">See use cases ↓</a>
               {product.live && product.repo && (
@@ -26,9 +26,10 @@ export default function CaseStudy({ product, studio = false, children }) {
           <ProductPreview product={product} variant="detail" />
         </div>
       </section>
+      <Chapters label={product.status} title={product.problem} items={[["My role and the result", product.result], ["Implementation", product.approach]]} />
       <div id="use-cases">
         <Chapters label="Use cases" title={product.question} items={product.cases}>
-          <p>{product.approach}</p>
+
           <ul className="filters">{product.features.map(feature => <li className="tag" key={feature}>{feature}</li>)}</ul>
           <Link className="text-link" href={"/services/" + product.service}>{product.related} →</Link>
         </Chapters>
