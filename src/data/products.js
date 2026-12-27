@@ -40,39 +40,18 @@ export const products = [
     related: "Connecting a live data source to a web app"
   },
   {
-    details: "Storefront demo | Catalogue and enquiries | Next.js, Express, MongoDB",
-    name: "Almadina Tarpal House",
-    slug: "almadina-tarpal-house",
-    live: "https://almadina-tarpal.netlify.app/",
-    repo: "https://github.com/hussnain-stack14/Almadina-tarpal-house-",
-    category: "Retail & wholesale",
-    screens: "almadina",
-    imageAlt: "Almadina Tarpal House storefront on desktop, tablet and phone.",
-    summary: "A tarpaulin storefront for transport operators, farms and industrial buyers. Customers can browse standard sizes, specify a custom cover or request a wholesale quote.",
-    features: ["Product catalogue", "Custom orders", "Wholesale enquiries", "Order tracking"],
-    question: "When does a buyer need a quote?",
-    approach: "A standard cover can go straight into a basket. An unusual size or a bulk order needs a conversation about material, measurements and quantity. The Next.js storefront gives buyers separate paths for each, with an Express API and MongoDB behind the store.",
-    cases: [
-      ["Replace a truck cover", "A driver who knows the dimensions of a worn cover can browse the catalogue, check the available sizes and add a suitable replacement to the cart."],
-      ["Cover a custom storage area", "A farm manager needs a cover for a space between two sheds. They can describe the intended use and supply measurements through the custom order page before agreeing on the material."],
-      ["Plan a wholesale purchase", "A distributor needs several sizes for an upcoming delivery. The wholesale enquiry gives them a starting point for discussing quantities and pricing. Once an order is placed, they can check its progress through order tracking."]
-    ],
-    service: "custom-software",
-    related: "Designing software for orders and inventory"
-  },
-  {
     details: "Web demo | Gallery and search | MongoDB, Express, React, Node.js",
-    name: "Prompt Gallery",
+    name: "Promptix Gallery",
     slug: "prompt-gallery",
     repo: "https://github.com/hussnain-stack14/PromptHub",
     live: "https://promptix-gallery.vercel.app/",
     category: "Image prompt gallery",
     image: "/products/prompix-gallery.png",
-    imageAlt: "Prompt Gallery image collection across desktop, tablet and phone screens.",
+    imageAlt: "Promptix Gallery image collection across desktop, tablet and phone screens.",
     summary: "Browse image references alongside the prompts behind them. A separate admin panel gives the curator a place to maintain the collection.",
     features: ["Visual references", "Prompt text", "Admin panel"],
     question: "How do you describe a visual style?",
-    approach: "A phrase like “soft studio light” can mean different things to two people. Pairing an image with its prompt gives them a shared example. Prompt Gallery focuses on discovery and curation. Creators can take an idea into their preferred image tool, where results will vary by model and settings.",
+    approach: "A phrase like “soft studio light” can mean different things to two people. Pairing an image with its prompt gives them a shared example. Promptix Gallery focuses on discovery and curation. Creators can take an idea into their preferred image tool, where results will vary by model and settings.",
     cases: [
       ["Prepare a creative brief", "A designer finds a reference with the right lighting for a product shoot. They use its prompt to describe the angle, background and shadows they want in the brief."],
       ["Study how wording changes a result", "A creator starts with a gallery example, then changes a single phrase in an external image tool. Keeping the subject fixed makes it easier to compare two lighting treatments."],

@@ -63,7 +63,7 @@ export const work = [
     url: github + "hot-saucy-food"
   },
   {
-    name: "Prompt Gallery",
+    name: "Promptix Gallery",
     category: "Creative tools · MERN",
     image: "prompt.png",
     alt: "Dark prompt gallery with portrait references and topic filters.",
@@ -90,3 +90,25 @@ export const concepts = [
     copy: "A visitor arriving from a referral has two immediate questions. Does this business offer the service I need, and how can I get in touch? This layout leads from a short introduction through the service list to an enquiry."
   }
 ];
+
+export const almadina = {
+  details: "Storefront demo | Catalogue and enquiries | Next.js, Express, MongoDB",
+  name: "Almadina Tarpal House",
+  slug: "almadina-tarpal-house",
+  live: "https://almadina-tarpal.netlify.app/",
+  repo: "https://github.com/hussnain-stack14/Almadina-tarpal-house-",
+  category: "Retail & wholesale",
+  screens: "almadina",
+  imageAlt: "Almadina Tarpal House storefront on desktop, tablet and phone.",
+  summary: "A tarpaulin storefront for transport operators, farms and industrial buyers. Customers can browse standard sizes, specify a custom cover or request a wholesale quote.",
+  features: ["Product catalogue", "Custom orders", "Wholesale enquiries", "Order tracking"],
+  question: "When does a buyer need a quote?",
+  approach: "A standard cover can go straight into a basket. An unusual size or a bulk order needs a conversation about material, measurements and quantity. The Next.js storefront gives buyers separate paths for each, with an Express API and MongoDB behind the store.",
+  cases: [
+    ["Replace a truck cover", "A driver who knows the dimensions of a worn cover can browse the catalogue, check the available sizes and add a suitable replacement to the cart."],
+    ["Cover a custom storage area", "A farm manager needs a cover for a space between two sheds. They can describe the intended use and supply measurements through the custom order page before agreeing on the material."],
+    ["Plan a wholesale purchase", "A distributor needs several sizes for an upcoming delivery. The wholesale enquiry gives them a starting point for discussing quantities and pricing. Once an order is placed, they can check its progress through order tracking."]
+  ],
+  service: "custom-software",
+  related: "Designing software for orders and inventory"
+};

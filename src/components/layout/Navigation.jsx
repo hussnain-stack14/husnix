@@ -17,7 +17,7 @@ const groups = {
   })),
   "/products": [
     { heading: "Sports & transit", items: productLinks.slice(0, 2) },
-    { heading: "Commerce & creativity", items: productLinks.slice(2) },
+    { heading: "Creative tools", items: productLinks.slice(2) },
     { heading: "Explore", items: [
       { label: "Studio work", sub: "Web projects and design studies", href: "/studio-work" },
       { label: "Discuss a product", sub: "Send a brief to Hussnain", href: "/contact" }

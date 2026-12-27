@@ -41,7 +41,7 @@ export default function Header({ links }) {
     <>
       <a href="#main" className="skip">Skip to content</a>
       {notice && <div className="news-strip">
-        <Link href="/products/almadina-tarpal-house">Explore Almadina Tarpal House · View project <ArrowUpRight size={15}/></Link>
+        <Link href="/studio-work/almadina-tarpal-house">Explore Almadina Tarpal House · View project <ArrowUpRight size={15}/></Link>
         <button aria-label="Dismiss announcement" onClick={() => setNotice(false)}><X size={16}/></button>
       </div>}
       <header className="studio-header" ref={header}

@@ -1,7 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
-    return [{ source: "/products/prompix-gallery", destination: "/products/prompt-gallery", permanent: true }];
+    return [
+      { source: "/products/almadina-tarpal-house", destination: "/studio-work/almadina-tarpal-house", permanent: true },
+      { source: "/products/prompix-gallery", destination: "/products/prompt-gallery", permanent: true },
+    ];
   },
   cacheComponents: true,
   partialPrefetching: true,

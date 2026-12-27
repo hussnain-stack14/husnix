@@ -5,7 +5,7 @@ import { careers } from "@/data/careers";
 
 export default function sitemap() {
   const baseUrl = "https://husnix.netlify.app";
-  const baseRoutes = ["", "/services", "/products", "/studio-work", "/about", "/insights", "/careers", "/contact", "/privacy-policy", "/terms"];
+  const baseRoutes = ["", "/services", "/products", "/studio-work", "/studio-work/almadina-tarpal-house", "/about", "/insights", "/careers", "/contact", "/privacy-policy", "/terms"];
   const entries = baseRoutes.map((route) => ({ url: `${baseUrl}${route}`, changeFrequency: "monthly", priority: route === "" ? 1 : 0.7 }));
   const details = [
     ...services.map((item) => `/services/${item.slug}`),

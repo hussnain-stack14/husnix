@@ -7,14 +7,14 @@ import { products } from "@/data/products";
 
 export const metadata = pageMetadata("/products", {
   title: "Products",
-  description: "Try Crease, Smart Safar, Almadina Tarpal House and Prompt Gallery. Explore their interfaces and read practical use cases.",
+  description: "Try Crease, Smart Safar and Promptix Gallery. Explore their interfaces and read practical use cases.",
 });
 
 export default function ProductsPage() {
   return (
     <>
-      <Intro label="Husnix products" title="Products and prototypes">
-        Score a match offline, find a bus in Faisalabad request a custom tarpaulin or explore image prompts. Open a screenshot for a closer look, or try the live app.
+      <Intro label="Husnix products" title="Studio products">
+        Score a match offline, find a bus in Faisalabad, or explore image prompts. Open a screenshot for a closer look, or try the live app.
       </Intro>
       <div className="container">
         {products.map((product, index) => (
