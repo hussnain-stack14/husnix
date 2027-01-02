@@ -1,3 +1,4 @@
+import { Intro } from "@/components/sections/Editorial";
 import ServiceIcon from "@/components/sections/ServiceIcon";
 import { pageMetadata } from "@/data/metadata";
 import WorkGallery from "@/components/sections/WorkGallery";
@@ -12,16 +13,10 @@ export const metadata = pageMetadata("/services", { title: "Services", descripti
 export default function ServicesPage() {
   return (
     <>
-      <section className="container archive service-intro">
-        <div>
-          <p className="eyebrow">Services</p>
-          <h1>Software for daily operations<em aria-hidden="true">.</em></h1>
-        </div>
-        <div>
-          <p className="section-copy">Start with one task that takes too long. I’ll help you decide whether to build a new tool, improve an existing app or connect the systems you already use.</p>
-          <div className="btn-row"><Link className="btn" href="/contact">Start a project <ArrowRight size={18}/></Link></div>
-        </div>
-      </section>
+      <Intro label="Services" title="Software for daily operations"
+        action={<Link className="btn" href="/contact">Start a project <ArrowRight size={18}/></Link>}>
+        Start with one task that takes too long. I’ll help you decide whether to build a new tool, improve an existing app or connect the systems you already use.
+      </Intro>
       <section className="container folio">
         <h2>Engineering services<em aria-hidden="true">.</em></h2>
         <div className="service-cards">
@@ -30,7 +25,7 @@ export default function ServicesPage() {
             <ServiceIcon name={service.icon}/>
             <h3>{service.shortName}</h3>
             <p>{service.summary}</p>
-            <span>View service <ArrowRight size={16}/></span>
+            <span>See deliverables <ArrowRight size={16}/></span>
           </Link>
         ))}
         </div>

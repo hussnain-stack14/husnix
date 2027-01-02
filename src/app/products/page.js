@@ -1,3 +1,4 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { pageMetadata } from "@/data/metadata";
 import Link from "next/link";
 import { Intro } from "@/components/sections/Editorial";
@@ -13,7 +14,7 @@ export const metadata = pageMetadata("/products", {
 export default function ProductsPage() {
   return (
     <>
-      <Intro label="Husnix products" title="Studio products">
+      <Intro label="Products" title="Built at Husnix">
         Score a match offline, find a bus in Faisalabad, or explore image prompts. Open a screenshot for a closer look, or try the live app.
       </Intro>
       <div className="container">
@@ -26,8 +27,8 @@ export default function ProductsPage() {
               <p className="section-copy">{product.summary}</p>
               <p className="project-facts">{product.status}</p>
               <div className="btn-row">
-                <a className="btn" href={product.live || product.repo}>{product.live ? "Live demo" : "GitHub"} ↗</a>
-                <Link className="btn secondary" href={"/products/" + product.slug} aria-label={"View case study for " + product.name}>View case study →</Link>
+                <Link className="btn" href={"/products/" + product.slug} aria-label={"View case study for " + product.name}>View case study <ArrowRight size={17}/></Link>
+                <a className="btn secondary" href={product.live} aria-label={"Live demo for " + product.name}>Live demo <ArrowUpRight size={17}/></a>
               </div>
             </div>
           </article>

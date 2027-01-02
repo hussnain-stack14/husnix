@@ -1,3 +1,5 @@
+import FinalCTASection from "./home/FinalCTASection";
+import { services } from "@/data/services";
 import Link from "next/link";
 import ProductPreview from "@/components/sections/products/ProductPreview";
 import { Chapters } from "@/components/sections/Editorial";
@@ -36,6 +38,7 @@ export default function CaseStudy({ product, studio = false, children }) {
         </Chapters>
       </div>
       {children}
+      <FinalCTASection service={services.find(item => item.slug === product.service)}/>
     </>
   );
 }

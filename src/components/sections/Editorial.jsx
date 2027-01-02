@@ -1,12 +1,17 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export function Intro({ label, title, children, back }) {
+export function Intro({ label, title, children, back, action }) {
   return (
-    <header className="container archive">
-      {back ? <Link className="eyebrow" href={back}>← {label}</Link> : <p className="eyebrow">{label}</p>}
-      <h1>{title}<em aria-hidden="true">.</em></h1>
-      <p className="section-copy">{children}</p>
+    <header className="container archive page-intro">
+      <div>
+        {back ? <Link className="eyebrow" href={back}>← {label}</Link> : <p className="eyebrow">{label}</p>}
+        <h1>{title}<em aria-hidden="true">.</em></h1>
+      </div>
+      <div>
+        <p className="section-copy">{children}</p>
+        {action && <div className="btn-row">{action}</div>}
+      </div>
     </header>
   );
 }

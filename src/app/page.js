@@ -14,6 +14,7 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <ShowcaseSection />
       <section className="container folio">
         <div className="folio-heading"><h2>What I build<em aria-hidden="true">.</em></h2><Link href="/services">All services →</Link></div>
         {services.filter(s => ["custom-software", "web-applications", "ai-automation"].includes(s.slug)).map(service => (
@@ -22,7 +23,6 @@ export default function Home() {
           </Link>
         ))}
       </section>
-      <ShowcaseSection />
       <Chapters label="Working together" title="From a rough brief to a first release" items={[
         ["Describe one working day", "Show me where the current process slows down. A sample order, a blank form or a sketch of the screen is enough to begin."],
         ["Try the important part first", "We choose one task and agree on what a successful result looks like. A small working version lets the people who do that task spot missing steps early."],

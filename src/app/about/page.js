@@ -27,7 +27,7 @@ export default function AboutPage() {
           <p className="section-copy">A cricket scorer needs to record every ball, even when the connection drops. For Crease, I used IndexedDB to keep scoring available offline.</p>
           <p className="section-copy">Smart Safar, my final-year project, took on a different challenge. I used Socket.IO to deliver public transit location updates as they happen.</p>
         </div>
-        <div className="btn-row"><Link className="btn" href="/studio-work">Explore studio work <ArrowRight size={18}/></Link></div>
+        <div className="btn-row"><Link className="btn" href="/studio-work">Explore studio work <ArrowRight size={18}/></Link><a className="btn secondary" href="https://hussnainali-portfolio.vercel.app/">Personal portfolio ↗</a></div>
       </section>
       <Chapters label="Studio practice" title="How I make engineering decisions" items={[
         ["Start with the person using it", "I ask someone to walk me through a real task. What do they check before they commit a change? Which mistakes can they undo? Those answers guide the layout and the data model."],

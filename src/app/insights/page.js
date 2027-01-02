@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+import FinalCTASection from "@/components/sections/home/FinalCTASection";
 import { pageMetadata } from "@/data/metadata";
 import Link from "next/link";
 import { Intro } from "@/components/sections/Editorial";
@@ -9,16 +11,18 @@ export default function InsightsPage() {
   return (
     <>
       <Intro label="Insights" title="Engineering notes">
-        A collection of decisions worth discussing before development starts. Each article follows one example from a product question to a test you can run.
+        How do you score a match offline or tell when a bus location is out of date? Each note explores a design decision and a way to test it.
       </Intro>
       <section className="container reading-list">
         {insights.map(article => (
           <Link href={"/insights/" + article.slug} key={article.slug}>
             <span className="eyebrow">{article.category}</span>
-            <div><h2>{article.title} →</h2><div className="byline">{byline(article)}</div><p>{article.summary}</p></div>
+            <div><h2>{article.title}</h2><div className="byline">{byline(article)}</div><p>{article.summary}</p></div>
+            <ArrowRight aria-hidden="true"/>
           </Link>
         ))}
       </section>
+      <FinalCTASection/>
     </>
   );
 }

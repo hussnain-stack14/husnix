@@ -1,3 +1,4 @@
+import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import "@/components/layout/navigation.css";
 import Navigation from "@/components/layout/Navigation";

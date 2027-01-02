@@ -113,9 +113,9 @@ export default function HeroSection() {
   return (
     <section ref={hero} className="container introduction">
       <div>
-        <div className="folio-label"><i /> Hussnain Ali · Pakistan</div>
+        <div className="folio-label"><i /> Husnix · Independent software studio</div>
         <h1>Simpler operations<br />with <em>custom software.</em></h1>
-        <p>I build web apps that help teams track orders, manage stock and answer customer requests in one place.</p>
+        <p>I build web apps for teams that track orders, manage stock and handle customer requests across too many spreadsheets.</p>
         <div className="btn-row">
           <Link className="btn" href="/contact">Start a project <ArrowRight size={18}/></Link>
           <Link className="btn secondary" href="#work">View selected work <ArrowDown size={18}/></Link>
